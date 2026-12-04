@@ -267,7 +267,8 @@ body {
   background: var(--blue);
   color: var(--light);
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  /* イージング：右端に着く直前をほんの少しゆっくりに（元：0.45s cubic-bezier(0.65, 0, 0.35, 1)） */
+  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.25, 1);
   pointer-events: none;
 }
 
@@ -281,18 +282,26 @@ body {
 }
 
 /* ---------- Section label ---------- */
+/* 見出しを小さくした（帯 39 → 31、文字 28 → 22）。
+   下の要素の位置は変えないので、小さくなった分（8）を見出しの中の下側のすき間にする
+   （margin だと下の要素の余白と打ち消し合うので、高さに含める） */
 .section-label {
+  --band-h: calc(31 * var(--u)); /* 青い帯の高さ */
+  --band-space: calc((39 - 31) * var(--u)); /* 帯の下のすき間 */
   position: relative;
   display: flex;
-  align-items: center;
-  height: calc(39 * var(--u));
+  align-items: flex-start;
+  height: calc(var(--band-h) + var(--band-space));
   padding-left: calc(64 * var(--u));
 }
 
 .section-label h2 {
+  display: flex;
+  align-items: center;
+  height: var(--band-h);
   margin: 0;
   font-family: var(--font-en);
-  font-size: calc(28 * var(--u));
+  font-size: calc(22 * var(--u));
   font-weight: 500;
   line-height: 1;
   color: var(--ink);
@@ -306,7 +315,8 @@ body {
 .section-label h2::before {
   content: attr(data-label);
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto; /* 帯は上から --band-h の高さだけ（下のすき間には出さない） */
+  height: var(--band-h);
   display: flex;
   align-items: center;
   padding-left: calc(64 * var(--u));
@@ -322,7 +332,7 @@ body {
 }
 
 /* ---------- Selected Works
-   Figma「自分１（Works 1画面版）」準拠。見出し〜キャプションまで（デザイン上 718px）が
+   Figma「自分１（Works 1画面版）（見出し小さめ）」準拠。見出し〜キャプションまで（デザイン上 721px）が
    ヘッダー下の1画面に収まるよう、--wu は「横幅基準 --u」と「画面の高さ基準」の小さい方。
    横位置は中央(720)からの距離で指定し、縮んでも中央に揃うようにする ---------- */
 :root {
@@ -336,7 +346,7 @@ body {
 }
 
 .works {
-  --wu: min(var(--u), calc((var(--vh) - var(--header-h) - 16px) / 718));
+  --wu: min(var(--u), calc((var(--vh) - var(--header-h) - 16px) / 721));
   margin-top: calc(115 * var(--u));
 }
 
@@ -347,8 +357,9 @@ body {
 }
 
 .works-tab {
+  --ty: 16; /* タブの上端（タブの段の上端から） */
   position: absolute;
-  top: calc(1 * var(--wu));
+  top: calc(var(--ty) * var(--wu));
   left: calc(50% + (var(--x) - 720) * var(--wu));
   width: calc(var(--tw) * var(--wu));
   height: calc(var(--th) * var(--wu));
@@ -369,7 +380,7 @@ body {
   outline-offset: 4px;
 }
 
-/* Figma: 1 = 501,58×58 / 2 = 689,65×65 / 3 = 890,40×58（中心 530・720・910） */
+/* Figma: 1 = 501,58×58 / 2 = 689,65×65 / 3 = 889,40×58（見出しの上端から 79 / 75 / 74 下） */
 .works-tab--box {
   --x: 501;
   --tw: 58;
@@ -380,11 +391,12 @@ body {
   --x: 689;
   --tw: 65;
   --th: 65;
-  top: calc(-2 * var(--wu));
+  --ty: 12;
 }
 
 .works-tab--plain {
-  --x: 890;
+  --x: 889;
+  --ty: 11;
   --tw: 40;
   --th: 58;
 }
@@ -423,11 +435,13 @@ body {
   inset: 3.42% 22.05% 12% 17.95%;
 }
 
-/* Carousel
-   Figma: 左 -490,0 770×526 / 中央 380,12 680×465 / 右 1160,0 770×526 */
+/* Carousel（数字はこの枠の上端から）
+   Figma: 左 -490,20 770×526 / 中央 380,32 680×465 / 右 1160,20 770×526
+   中央は左右より 12 下（元のデザインと同じ高さの差）
+   高さ = 20 + 526 + キャプションまで 12 + 文字 16 */
 .works-carousel {
   position: relative;
-  height: calc(570 * var(--wu));
+  height: calc(574 * var(--wu));
   margin-top: calc(24 * var(--wu));
 }
 
@@ -441,17 +455,20 @@ body {
 }
 
 .work-slide {
+  /* スライドのイージング：止まる直前を少しゆっくりに（元：cubic-bezier(0.65, 0, 0.35, 1)）
+     写真の位置・大きさ・高さ・キャプションで同じ値を使う */
+  --slide-ease: cubic-bezier(0.65, 0, 0.25, 1);
   --x: 1160;
-  --y: 0;
+  --y: 20;
   --w: 770;
   --h: 526;
-  --gap: 24;
+  --gap: 12; /* 写真とキャプションの間 */
   position: absolute;
   left: calc(50% + (var(--x) - 720) * var(--wu));
   top: calc(var(--y) * var(--wu));
   width: calc(var(--w) * var(--wu));
-  transition: left 0.7s cubic-bezier(0.65, 0, 0.35, 1), top 0.7s cubic-bezier(0.65, 0, 0.35, 1),
-    width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: left 0.7s var(--slide-ease), top 0.7s var(--slide-ease),
+    width 0.7s var(--slide-ease);
 }
 
 .work-slide.is-prev {
@@ -460,10 +477,33 @@ body {
 
 .work-slide.is-active {
   --x: 380;
-  --y: 12;
+  --y: 32;
   --w: 680;
   --h: 465;
-  --gap: 14;
+  --gap: 12;
+}
+
+/* 画面の外の位置（回り込むスライドが、ここからすべり込む／ここへすべり出る）
+   となりのスライドとの間隔（100）を保ったまま動くように、左右の写真の1枚ぶん外側に置く */
+.work-slide.is-out-right {
+  --x: 2030; /* 右の写真（1160）+ 幅 770 + 間隔 100 */
+  --y: 20;
+  --w: 770;
+  --h: 526;
+  --gap: 12;
+}
+
+.work-slide.is-out-left {
+  --x: -1360; /* 左の写真（-490）− 間隔 100 − 幅 770 */
+  --y: 20;
+  --w: 770;
+  --h: 526;
+  --gap: 12;
+}
+
+/* すべり出ていく複製（見た目だけ。触れない） */
+.work-slide.is-ghost {
+  pointer-events: none;
 }
 
 .work-slide.is-jump,
@@ -479,7 +519,7 @@ body {
   height: calc(var(--h) * var(--wu));
   overflow: hidden;
   background: var(--placeholder);
-  transition: height 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: height 0.7s var(--slide-ease);
 }
 
 .work-slide__media img {
@@ -501,13 +541,14 @@ body {
   transform: scale(1.03);
 }
 
-/* Figma: 中央カード内 left 40 / top 29 / 602×408
-   ホバーで表示。左上の角から「上辺→右・左辺→下」、右下の角から「下辺→左・右辺→上」に伸びる */
+/* ホバーで表示する青い四角。写真の四辺から同じ距離（--frame-gap）だけ内側に描く
+   左上の角から「上辺→右・左辺→下」、右下の角から「下辺→左・右辺→上」に伸びる */
 .work-slide__frame {
+  --frame-gap: 32; /* ★ 写真の端から四角までの距離（px。画面幅 1440 のとき） */
   --bw: calc(4 * var(--wu));
   --draw: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   position: absolute;
-  inset: calc(29 * var(--wu)) calc(39 * var(--wu)) calc(28 * var(--wu)) calc(40 * var(--wu));
+  inset: calc(var(--frame-gap) * var(--wu));
   pointer-events: none;
 }
 
@@ -542,9 +583,9 @@ body {
   display: grid;
   place-items: center;
   font-family: var(--font-en);
-  font-size: calc(32 * var(--wu));
+  font-size: calc(30 * var(--wu)); /* 32 → 30 */
   font-weight: 500;
-  letter-spacing: calc(2.56 * var(--wu));
+  letter-spacing: 0.08em; /* Figma 2.4px */
   color: var(--blue);
   opacity: 0;
   transition: opacity 0.3s;
@@ -587,15 +628,15 @@ body {
 
 .work-slide__caption {
   margin: calc(var(--gap) * var(--wu)) 0 0;
-  min-height: calc(20 * var(--wu));
+  min-height: calc(16 * var(--wu));
   font-family: var(--font-en);
-  font-size: calc(20 * var(--wu));
+  font-size: calc(16 * var(--wu)); /* 20 → 16 */
   line-height: 1;
-  letter-spacing: calc(1.6 * var(--wu));
+  letter-spacing: 0.08em; /* Figma 1.28px */
   color: #000;
   white-space: nowrap;
   width: fit-content; /* ホバー範囲を文字の幅だけに */
-  transition: color 0.3s, margin 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: color 0.3s, margin 0.7s var(--slide-ease);
 }
 
 /* 最初は黒。写真 or 文字にマウスが乗ったら青（中央の作品） */
@@ -621,7 +662,8 @@ body {
 }
 
 .archive .section-label {
-  height: calc(34 * var(--u));
+  --band-h: calc(27 * var(--u)); /* 34 → 27 */
+  --band-space: calc((34 - 27) * var(--u));
 }
 
 .archive-grid {
@@ -693,11 +735,15 @@ body {
 
 /* ホバーの「四角い枠」：Selected Works と同じ動き
    左上の角から「上辺→右・左辺→下」、右下の角から「下辺→左・右辺→上」に伸びる */
+.archive-item {
+  --frame-gap: 18; /* ★ 作品の端から四角までの距離（px。画面幅 1440 のとき。小さい画面でも 10px 以上） */
+}
+
 .archive-item__frame {
   --bw: max(1.5px, calc(2 * var(--u))); /* 線の太さ（1440px のとき 2px） */
   --draw: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   position: absolute;
-  inset: max(10px, calc(18 * var(--u))); /* 作品の端からの余白 */
+  inset: max(10px, calc(var(--frame-gap) * var(--u))); /* 四辺とも同じ距離 */
   pointer-events: none;
 }
 
@@ -729,7 +775,7 @@ body {
 /* ホバーのタイトル：枠の中央に青い文字 */
 .archive-item__title {
   position: absolute;
-  inset: max(10px, calc(18 * var(--u)));
+  inset: max(10px, calc(var(--frame-gap) * var(--u)));
   display: grid;
   place-items: center;
   padding: 0 1em;
@@ -1413,7 +1459,7 @@ html.is-modal-open {
   text-underline-offset: 0.2em;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer：ページ下の余白だけ（© の文字は削除） ---------- */
 .footer {
   background: var(--bg); /* 固定された Hero の背景を隠す */
   padding: calc(160 * var(--u)) calc(64 * var(--u)) calc(48 * var(--u));
@@ -1472,7 +1518,8 @@ html.is-modal-open {
 
   .section-label,
   .archive .section-label {
-    height: 28px;
+    --band-h: 28px; /* スマホの見出しは前と同じ大きさ */
+    --band-space: 0px;
   }
 
   .section-label h2 {
@@ -1485,7 +1532,7 @@ html.is-modal-open {
   }
 
   .works-carousel {
-    height: calc(570 * var(--wu) + 32px);
+    height: calc(574 * var(--wu) + 32px);
   }
 
   /* About：スマホでは「名前 → 写真 → 文章」の順に縦に並べる。
@@ -1547,6 +1594,39 @@ html.is-modal-open {
 
   .about__contact {
     margin-top: 8px;
+  }
+}
+
+/* ---------- フェードインアップ（スクロールで、下から少し上がりながら表示）----------
+   js/reveal.js と組み合わせて使う。HTML で data-reveal をつけた要素（まとまり）が対象。
+   ・html.reveal-on は JS が動いたときだけ付く → JS が動かない環境では、最初から表示したまま
+   ・「視差効果を減らす」設定の人には、動かさずに最初から表示
+   ・動かすのは opacity と translate だけ（場所を取る大きさは変えない）ので、まわりの位置はずれない。
+     transform とは別のプロパティなので、ホバーの拡大などの transform ともぶつからない */
+:root {
+  --reveal-distance: 12px; /* 動く距離（元：24px） */
+  --reveal-duration: 0.8s; /* 時間 */
+  --reveal-ease: cubic-bezier(0.33, 1, 0.68, 1); /* ease-out：最後にゆっくり止まる */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 表示する前：透明で、少し下にずらしておく */
+  .reveal-on [data-reveal]:not(.is-shown),
+  .reveal-on .reveal-part:not(.is-shown) {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+
+  /* 表示するとき：元の位置・不透明度まで動かす（--reveal-delay は JS が入れる、順番の遅れ） */
+  .reveal-on .is-revealing {
+    animation: reveal-up var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0s) backwards;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
   }
 }
 

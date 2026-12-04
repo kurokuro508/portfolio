@@ -12,8 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600&display=swap"
     />
     <!-- サイト共通の設定（色・文字・--u など） + 作品ページ用 -->
-    <link rel="stylesheet" href="../css/style.css?v=20261204-work" />
-    <link rel="stylesheet" href="../css/work.css?v=20261204-8" />
+    <link rel="stylesheet" href="../css/style.css?v=20261204-reveal2" />
+    <link rel="stylesheet" href="../css/work.css?v=20261204-10" />
+    <!-- スクロールで表示するアニメーション（data-reveal をつけた要素）。表示前に準備するので <head> で読む -->
+    <script src="../js/reveal.js?v=20261204-replay"></script>
     <script src="../js/work.js?v=20261204-1" defer></script>
   </head>
   <body class="work-page">
@@ -42,7 +44,7 @@
 
       <!-- ===== 完成写真 ===== -->
       <section class="work-photos" aria-label="完成した作品の写真">
-        <div class="work-gallery work-gallery--a">
+        <div class="work-gallery work-gallery--a" data-reveal>
           <figure class="work-gallery__item work-gallery__item--tall" style="--w: 473; --h: 702; --pos: 50% 50%">
             <img src="../assets/works/shibutu/display-front.jpg" width="2762" height="4096" alt="壁に設置された展示の正面と、下に貼られた説明の紙" loading="lazy" decoding="async" />
           </figure>
@@ -54,7 +56,7 @@
           </figure>
         </div>
 
-        <div class="work-gallery work-gallery--b">
+        <div class="work-gallery work-gallery--b" data-reveal>
           <figure class="work-gallery__item" style="--w: 649; --h: 372; --pos: 50% 0%">
             <img src="../assets/works/shibutu/display-side.jpg" width="2048" height="1365" alt="壁の展示を斜めから見たところ" loading="lazy" decoding="async" />
           </figure>
@@ -72,14 +74,14 @@
         <div class="section-label"><h2 id="process-title" data-label="-PROCESS">-PROCESS</h2></div>
 
         <!-- 課題の説明 -->
-        <div class="process-intro">
+        <div class="process-intro" data-reveal>
           <p>情報デザインコース三年 社会デザインII「化粧品のデザイン」への有志参加。</p>
           <p class="process-intro__theme">「美しいと思う化粧品を、そして、それを届ける舞台を作ってください。」</p>
           <p>という課題のもと、10月6日より化粧品のブランディングから提案及び商品モックアップと45cm立方ショーウィンドウを製作した。</p>
         </div>
 
         <!-- コンセプト：左に画像、右に文章 -->
-        <div class="process-concept">
+        <div class="process-concept" data-reveal>
           <div class="work-media" style="--w: 612; --h: 431"></div>
           <div class="process-concept__text">
             <p class="process-concept__copy">ただ、そこにある。</p>
@@ -104,9 +106,9 @@
         <!-- 10月13日 中間発表 -->
         <div class="process-step process-step--midterm">
           <h3 class="process-step__date">10月13日　中間発表</h3>
-          <p class="process-step__lead">決まったブランディングを発表、フィードバックを貰った。この時点で化粧品のプロダクトを迷っていたので相談。</p>
+          <p class="process-step__lead" data-reveal>決まったブランディングを発表、フィードバックを貰った。この時点で化粧品のプロダクトを迷っていたので相談。</p>
           <!-- 中間発表のスライド5枚（横に並べる） -->
-          <figure class="process-figure process-figure--slides">
+          <figure class="process-figure process-figure--slides" data-reveal>
             <div class="process-slides">
               <img src="../assets/works/shibutu/slide-02-cover.jpg" width="1200" height="675" alt="スライド：表紙「ただ、そこにある。SHIBUTU」" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/slide-03-desk.jpg" width="1200" height="675" alt="スライド：机の上の写真を並べたページ" loading="lazy" decoding="async" />
@@ -119,7 +121,7 @@
 
           <div class="process-detail">
             <!-- 1行目：フィードバック（左）+ 画像（右） -->
-            <div class="process-detail__row process-detail__row--feedback">
+            <div class="process-detail__row process-detail__row--feedback" data-reveal>
               <div class="process-detail__text">
                 <blockquote class="process-quote">
                   <p>・現時点で空間は白黒を想定しているが、その白黒グレーにも意味が出てくるため、全体を白で統一したらどうか。</p>
@@ -136,7 +138,7 @@
             </div>
 
             <!-- 2行目：画像（左）+ 製作方法（右） -->
-            <div class="process-detail__row process-detail__row--making">
+            <div class="process-detail__row process-detail__row--making" data-reveal>
               <!-- Blender の画面と、ショーウィンドウの図面（高さをそろえて2枚並べる） -->
               <div class="process-photos process-photos--pair">
                 <img src="../assets/works/shibutu/blender-mug.jpg" width="900" height="496" alt="Blender でマグカップをモデリングしている画面" loading="lazy" decoding="async" />
@@ -153,7 +155,7 @@
             </div>
 
             <!-- 3行目：製作の様子（高さをそろえて4枚並べる） -->
-            <div class="process-photos process-photos--four">
+            <div class="process-photos process-photos--four" data-reveal>
               <img src="../assets/works/shibutu/blender-case.jpg" width="900" height="827" alt="Blender でモデリングした化粧品のケース" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/printing.jpg" width="900" height="530" alt="3Dプリンターでマグカップを印刷しているところ" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/showcase-box.jpg" width="900" height="675" alt="白いショーウィンドウの箱に本とマグカップを置いたところ" loading="lazy" decoding="async" />
@@ -165,8 +167,8 @@
         <!-- 10月27日 展示、最終講評 -->
         <div class="process-step process-step--final">
           <h3 class="process-step__date">10月27日　展示、最終講評</h3>
-          <p class="process-step__lead">ひたすらモデリング、印刷、配置を繰り返し、展示及び最終講評へ。</p>
-          <figure class="process-figure">
+          <p class="process-step__lead" data-reveal>ひたすらモデリング、印刷、配置を繰り返し、展示及び最終講評へ。</p>
+          <figure class="process-figure" data-reveal>
             <div class="process-figure__frame">
               <div class="work-media" style="--w: 1214; --h: 340"></div>
               <!-- 展示に添えた A4 のキャプション（灰色の四角の上に重ねる） -->
@@ -183,6 +185,7 @@
       </section>
     </main>
 
-    <footer class="footer"><p>© 2026 KUROKI AOI</p></footer>
+    <!-- ページ下の余白（文字は入れない） -->
+    <footer class="footer"></footer>
   </body>
 </html>

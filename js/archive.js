@@ -7,6 +7,7 @@
    2. 画像（動画）を1枚ずつ「いちばん低い列」に入れる（左→右の順になる）
    3. 短い列の画像を少しずつ伸ばして、列の下端をだいたいそろえる
    4. 画面幅が変わったら 2〜3 をやり直す
+      （サムネの要素は作り直さずに列を移すだけなので、画面の中にある表示済みのサムネは消えない・もう一度動かない）
    5. 作品をクリックすると詳細（モーダル）が開く
       メイン画像（コレクションはスライド）→ ほかの画像（"images"）→ 作品名・分野・年・説明 → Process の画像
    列の数は CSS の --cols（4 / 3 / 2）を読む
@@ -51,6 +52,7 @@
       .map(({ data: d, index }) => ({ data: d, index, el: createItem(d, index) }));
 
     layout(true);
+    window.Reveal?.scan(grid); // 並べ終わったサムネを、スクロールで表示する対象にする
     new ResizeObserver(() => layout()).observe(grid);
     setupVideos();
   }
@@ -73,6 +75,8 @@
   function createItem(d, index) {
     const el = document.createElement("div");
     el.className = "archive-item";
+    // スクロールで表示するアニメーション（js/reveal.js）。この行を消すと、サムネは動かずに最初から表示
+    el.dataset.reveal = "";
     el.dataset.index = index; // JSON の何番目の作品か
     if (d.crop === false) el.dataset.crop = "false";
     const alt = [d.title, d.category, d.year].filter(Boolean).join(" / ");

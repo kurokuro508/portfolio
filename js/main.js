@@ -7,18 +7,48 @@ let active = 0;
 // 中央=0, 右=1, 左=-1（3枚ループ）
 const offsetOf = (index) => ((index - active + count + 1) % count) - 1;
 
+const SLIDE_MS = 700; // CSS の .work-slide の transition（0.7s）と同じ
+
+function setPosition(slide, offset) {
+  slide.classList.toggle("is-prev", offset === -1);
+  slide.classList.toggle("is-active", offset === 0);
+  slide.classList.toggle("is-next", offset === 1);
+}
+
 function render(next) {
   const prevOffsets = slides.map((_, i) => offsetOf(i));
   active = (next + count) % count;
 
   slides.forEach((slide, i) => {
     const offset = offsetOf(i);
-    // 端から端へ回り込むスライドは瞬間移動させる
-    const jumps = Math.abs(offset - prevOffsets[i]) > 1;
-    slide.classList.toggle("is-jump", jumps);
-    slide.classList.toggle("is-prev", offset === -1);
-    slide.classList.toggle("is-active", offset === 0);
-    slide.classList.toggle("is-next", offset === 1);
+    const before = prevOffsets[i];
+
+    // 端から端へ回り込むスライド（左端 → 右端 など）
+    // ワープさせると、まだ動いている写真と重なるので：
+    //   ・元の位置にある「複製」を画面の外へすべり出させる
+    //   ・本物は反対側の画面の外に置いてから、すべり込ませる
+    if (Math.abs(offset - before) > 1) {
+      const ghost = slide.cloneNode(true);
+      ghost.classList.add("is-ghost");
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.inert = true; // クリック・キーボード操作の対象にしない
+      // スクロールで表示するアニメーション（js/reveal.js）を、複製ではやり直さない
+      ghost.removeAttribute("data-reveal");
+      ghost.classList.remove("is-revealing");
+      ghost.style.removeProperty("--reveal-delay");
+      slide.after(ghost);
+      void ghost.offsetWidth; // 元の位置を確定させてから動かす
+      ghost.classList.remove("is-prev", "is-active", "is-next");
+      ghost.classList.add(before < 0 ? "is-out-left" : "is-out-right");
+      setTimeout(() => ghost.remove(), SLIDE_MS + 100);
+
+      slide.classList.add("is-jump", offset > 0 ? "is-out-right" : "is-out-left"); // 反対側の画面の外へ瞬間移動
+      setPosition(slide, offset);
+      void slide.offsetWidth;
+      slide.classList.remove("is-jump", "is-out-left", "is-out-right"); // そこから所定の位置へ
+    } else {
+      setPosition(slide, offset);
+    }
     slide.setAttribute("aria-hidden", String(offset !== 0));
     slide.querySelectorAll("a").forEach((a) => (a.tabIndex = offset === 0 ? 0 : -1));
   });
@@ -28,9 +58,6 @@ function render(next) {
     tab.classList.toggle("is-active", on);
     tab.setAttribute("aria-selected", String(on));
   });
-
-  void document.body.offsetWidth; // 瞬間移動を確定させてからアニメーションを戻す
-  slides.forEach((s) => s.classList.remove("is-jump"));
 }
 
 tabs.forEach((tab) => tab.addEventListener("click", () => render(Number(tab.dataset.index))));

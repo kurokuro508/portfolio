@@ -12,8 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap"
     />
     <!-- サイト共通の設定（色・文字・--u など） + 作品ページ用 -->
-    <link rel="stylesheet" href="../css/style.css?v=20261204-work" />
-    <link rel="stylesheet" href="../css/work.css?v=20261204-8" />
+    <link rel="stylesheet" href="../css/style.css?v=20261204-reveal2" />
+    <link rel="stylesheet" href="../css/work.css?v=20261204-10" />
+    <!-- スクロールで表示するアニメーション（data-reveal をつけた要素）。表示前に準備するので <head> で読む -->
+    <script src="../js/reveal.js?v=20261204-replay"></script>
     <script src="../js/work.js?v=20261204-1" defer></script>
   </head>
   <body class="work-page">
@@ -42,7 +44,7 @@
       </section>
 
       <!-- ===== 共同製作者・ロゴ・ポスター ===== -->
-      <section class="pw-intro" aria-label="作品の概要">
+      <section class="pw-intro" data-reveal aria-label="作品の概要">
         <p class="pw-intro__credit">共同製作：石川爽太、神本賢、キムへウォン、小田切倫朗</p>
 
         <!-- ロゴ：Figma のパーツ（assets/works/palette-world/logo/）を同じ位置に並べたもの -->
@@ -79,7 +81,7 @@
            スマホ・タブレット（1023px 以下）：上から順に縦に並べる -->
       <div class="pw-body">
         <!-- 企画の概要 -->
-        <section class="pw-sec pw-overview" aria-label="企画の概要">
+        <section class="pw-sec pw-overview" data-reveal aria-label="企画の概要">
           <p class="pw-abs pw-lead" style="--x: 193; --y: 1739; --w: 950">
             <strong>「楽しい経験を作る」</strong>ため、高校以前と比べクラスなどの「枠」が少なくなる<strong>大学生</strong>を対象に、新たな<strong>コミュニケーション</strong>の場を提供する<strong>企画をグループで制作、提案。</strong>
           </p>
@@ -116,14 +118,14 @@
         <!-- アプリ開発 -->
         <section class="pw-sec pw-app" aria-labelledby="pw-app-title">
           <h2 id="pw-app-title" class="pw-abs pw-heading" style="--x: 119; --y: 2234; --w: 400">アプリ開発</h2>
-          <div class="pw-abs pw-text" style="--x: 120; --y: 2324; --w: 840">
+          <div class="pw-abs pw-text" data-reveal style="--x: 120; --y: 2324; --w: 840">
             <p>集められた参加者がアプリを起動すると、オリジナルキャラクターが登場。<br />キャラクターを集めるという名目で、大学構内を歩き回るよう誘導するストーリー。</p>
             <p>Figmaを使用したアプリのUIUXデザイン、<br />Unityを使用したアプリ開発。</p>
             <p>合計三回の試用をもとに、クイズやイベントなどコミュニケーションを誘発させる仕掛けを用意した。</p>
           </div>
 
           <!-- ストーリー説明用イラスト（2×2） -->
-          <figure class="pw-abs pw-story" style="--x: 972; --y: 2215; --w: 385">
+          <figure class="pw-abs pw-story" data-reveal style="--x: 972; --y: 2215; --w: 385">
             <div class="pw-story__grid">
               <img src="../assets/works/palette-world/story-1-sky.jpg" width="800" height="600" alt="ストーリーのイラスト：鮮やかな色の空に浮かぶ世界" loading="lazy" decoding="async" />
               <img src="../assets/works/palette-world/story-2-rain.jpg" width="800" height="600" alt="ストーリーのイラスト：大雨が降る世界" loading="lazy" decoding="async" />
@@ -139,7 +141,7 @@
           </figure>
 
           <!-- キャラクター（カラリエ）のデザイン -->
-          <figure class="pw-fig pw-chara">
+          <figure class="pw-fig pw-chara" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 880; --y: 2622; --w: 197; --h: 139" src="../assets/works/palette-world/chara-sheet.jpg" width="900" height="636" alt="カラリエの三面図" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 1089; --y: 2620; --w: 95; --h: 95" src="../assets/works/palette-world/colorie-red.png" width="300" height="300" alt="赤のカラリエの3Dモデル" loading="lazy" decoding="async" />
@@ -148,10 +150,10 @@
             </div>
             <figcaption class="pw-abs pw-cap" style="--x: 1104; --y: 2731; --w: 330">「カラリエ」たちのキャラクターデザイン。<br />三面図をもとに3Dモデルを作成、アプリ上へ登場させる。</figcaption>
           </figure>
-          <p class="pw-abs pw-credit" style="--x: 880; --y: 2784; --w: 400">キャラクタ立ち絵：神本賢</p>
+          <p class="pw-abs pw-credit" data-reveal style="--x: 880; --y: 2784; --w: 400">キャラクタ立ち絵：神本賢</p>
 
           <!-- アプリの UI デザイン -->
-          <figure class="pw-fig pw-ui">
+          <figure class="pw-fig pw-ui" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 121; --y: 2532; --w: 102; --h: 221" src="../assets/works/palette-world/ui-design-1.jpg" width="600" height="1301" alt="アプリの画面デザイン1" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 231; --y: 2531; --w: 102; --h: 221" src="../assets/works/palette-world/ui-design-2.jpg" width="600" height="1301" alt="アプリの画面デザイン2" loading="lazy" decoding="async" />
@@ -160,19 +162,19 @@
             <img class="pw-abs" style="--x: 441; --y: 2526; --w: 479; --h: 270" src="../assets/works/palette-world/ui-parts.png" width="1100" height="619" alt="アプリで使うボタンやアイコンなどのパーツ" loading="lazy" decoding="async" />
             <figcaption class="pw-abs pw-cap" style="--x: 121; --y: 2770; --w: 360">アプリ内UIUXデザイン（一部）　使用ソフト：Figma</figcaption>
           </figure>
-          <p class="pw-abs pw-credit" style="--x: 124; --y: 2796; --w: 560">UIデザイン：キムへウォン　／　アプリ開発：石川爽太</p>
+          <p class="pw-abs pw-credit" data-reveal style="--x: 124; --y: 2796; --w: 560">UIデザイン：キムへウォン　／　アプリ開発：石川爽太</p>
         </section>
 
         <!-- ワークショップ（試用） -->
         <section class="pw-sec pw-ws" aria-labelledby="pw-ws-title">
           <h2 id="pw-ws-title" class="pw-abs pw-heading" style="--x: 120; --y: 2950; --w: 400">ワークショップ</h2>
-          <div class="pw-abs pw-text" style="--x: 124; --y: 3025; --w: 780">
+          <div class="pw-abs pw-text" data-reveal style="--x: 124; --y: 3025; --w: 780">
             <p>カメラ画面上にランダムで出現するカラリエを収集すると、世界に色がつき始める。<br />参加者が協力し、一定数のカラリエを収集することがこのワークショップ内の目標である。</p>
             <p>実際に企画として試用することで新しい発見を得たり、<br />フィードバックをもとにした改善を続け、最終プレゼンで企画を提案した。</p>
           </div>
 
           <!-- スマホ画面のスクリーンショット4枚 -->
-          <figure class="pw-fig pw-screens">
+          <figure class="pw-fig pw-screens" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 921; --y: 2961; --w: 102; --h: 221" src="../assets/works/palette-world/app-screen-1.jpg" width="500" height="1084" alt="アプリの画面のスクリーンショット1" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 1030; --y: 2962; --w: 101; --h: 221" src="../assets/works/palette-world/app-screen-2.jpg" width="500" height="1084" alt="アプリの画面のスクリーンショット2" loading="lazy" decoding="async" />
@@ -183,7 +185,7 @@
           </figure>
 
           <!-- ワークショップの様子（2×2） -->
-          <figure class="pw-fig pw-photos">
+          <figure class="pw-fig pw-photos" data-reveal>
             <div class="pw-grid2">
               <img class="pw-abs" style="--x: 130; --y: 3173; --w: 226; --h: 128" src="../assets/works/palette-world/main.jpg" width="2560" height="1440" alt="アプリのクイズ画面を表示したスマートフォンを手に持っているところ" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 365; --y: 3173; --w: 225; --h: 127" src="../assets/works/palette-world/ws-photo-2.jpg" width="900" height="506" alt="ワークショップの様子2" loading="lazy" decoding="async" />
@@ -192,14 +194,14 @@
             </div>
             <figcaption class="pw-abs pw-cap" style="--x: 130; --y: 3450; --w: 560">実際のワークショップの様子を写真及び動画で記録</figcaption>
           </figure>
-          <div class="pw-abs pw-note" style="--x: 132; --y: 3486; --w: 580">
+          <div class="pw-abs pw-note" data-reveal style="--x: 132; --y: 3486; --w: 580">
             <p>改善例</p>
             <p>・収集だけではコミュニケーションの動線が少ないとして、クイズなど協力コンテンツを追加</p>
             <p>・UIUXデザインの改良</p>
           </div>
 
           <!-- アプリ内で撮影した写真4枚 -->
-          <figure class="pw-fig pw-ar">
+          <figure class="pw-fig pw-ar" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 724; --y: 3228; --w: 119; --h: 258" src="../assets/works/palette-world/ar-photo-stairs.jpg" width="600" height="1300" alt="アプリで撮影した写真：階段とカラリエ" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 856; --y: 3230; --w: 119; --h: 258" src="../assets/works/palette-world/ar-photo-yellow.jpg" width="600" height="1300" alt="アプリで撮影した写真：黄色に色づいた景色" loading="lazy" decoding="async" />
@@ -208,7 +210,7 @@
             </div>
             <figcaption class="pw-abs pw-cap" style="--x: 724; --y: 3498; --w: 640">実際にアプリ内で撮影し、保存した写真　カラリエを集めていくと色づきだす世界</figcaption>
           </figure>
-          <div class="pw-group pw-ar-notes">
+          <div class="pw-group pw-ar-notes" data-reveal>
             <p class="pw-abs pw-note" style="--x: 726; --y: 3519; --w: 400">→ARならではの楽しみ方を実感</p>
             <p class="pw-abs pw-note" style="--x: 1158; --y: 3518; --w: 260">→普段と違う写真<br />　参加者間での共有へ繋がる</p>
           </div>
@@ -219,7 +221,7 @@
           <h2 id="pw-ws2-title" class="pw-abs pw-heading" style="--x: 135; --y: 3715; --w: 400">ワークショップ</h2>
 
           <!-- 予測したコミュニケーションを書き出したもの（3枚を重ねて置く） -->
-          <figure class="pw-fig pw-comm">
+          <figure class="pw-fig pw-comm" data-reveal>
             <div class="pw-group pw-comm__images">
               <img class="pw-abs" style="--x: 121; --y: 3790; --w: 387; --h: 284" src="../assets/works/palette-world/communication-1.jpg" width="1100" height="807" alt="ワークショップ内で起こるコミュニケーションの予測1" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 491; --y: 3802; --w: 342; --h: 245" src="../assets/works/palette-world/communication-2.jpg" width="1000" height="713" alt="ワークショップ内で起こるコミュニケーションの予測2" loading="lazy" decoding="async" />
@@ -227,18 +229,18 @@
             </div>
             <figcaption class="pw-abs pw-note" style="--x: 521; --y: 4077; --w: 620">ワークショップ内で起こるだろうコミュニケーションを具体的に予測し、書き出したもの</figcaption>
           </figure>
-          <p class="pw-abs pw-text pw-comm__text" style="--x: 583; --y: 4118; --w: 520">
+          <p class="pw-abs pw-text pw-comm__text" data-reveal style="--x: 583; --y: 4118; --w: 520">
             →当初の目的である「大学生の新たなコミュニティ構築」のため、<br />
             継続的な交流を促す仕掛けを用意。<br />
             このワークショップが終わったそのあとの展望まで作成
           </p>
 
-          <figure class="pw-fig pw-journey">
+          <figure class="pw-fig pw-journey" data-reveal>
             <figcaption class="pw-abs pw-cap" style="--x: 886; --y: 3709; --w: 300">経験のジャーニーマップ</figcaption>
             <img class="pw-abs" style="--x: 886; --y: 3737; --w: 449; --h: 252" src="../assets/works/palette-world/journey-map.jpg" width="1400" height="787" alt="参加者の経験の流れをまとめたジャーニーマップ" loading="lazy" decoding="async" />
           </figure>
 
-          <figure class="pw-fig pw-ws-poster">
+          <figure class="pw-fig pw-ws-poster" data-reveal>
             <figcaption class="pw-abs pw-cap" style="--x: 1111; --y: 4008; --w: 300">ワークショップの宣伝ポスター</figcaption>
             <img class="pw-abs" style="--x: 1148; --y: 4064; --w: 209; --h: 294" src="../assets/works/palette-world/ws-poster.jpg" width="800" height="1123" alt="ワークショップの宣伝ポスター" loading="lazy" decoding="async" />
           </figure>
@@ -249,7 +251,7 @@
       <section class="work-process pw-process" aria-labelledby="process-title">
         <div class="section-label"><h2 id="process-title" data-label="-PROCESS">-PROCESS</h2></div>
 
-        <div class="pw-process__body">
+        <div class="pw-process__body" data-reveal>
           <p class="pw-process__course">必修科目「エクスペリエンスデザイン」</p>
           <p class="pw-process__theme"><strong class="is-accent">　「楽しい経験を作る。」</strong>という課題のもと、グループで企画を製作、提案した。</p>
           <div class="pw-process__text">
@@ -268,6 +270,7 @@
       </section>
     </main>
 
-    <footer class="footer"><p>© 2026 KUROKI AOI</p></footer>
+    <!-- ページ下の余白（文字は入れない） -->
+    <footer class="footer"></footer>
   </body>
 </html>

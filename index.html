@@ -11,7 +11,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500&display=swap"
     />
-    <link rel="stylesheet" href="css/style.css?v=20261204-about" />
+    <link rel="stylesheet" href="css/style.css?v=20261204-reveal2" />
+    <!-- スクロールで表示するアニメーション（data-reveal をつけた要素）。表示前に準備するので <head> で読む -->
+    <script src="js/reveal.js?v=20261204-replay"></script>
   </head>
   <body>
     <!-- Hero のナビ: スクロールでヘッダーまで上がったらそこで固定（position: sticky） -->
@@ -49,7 +51,7 @@
           <h2 id="works-title" data-label="-SELECTED WORKS">-SELECTED WORKS</h2>
         </div>
 
-        <div class="works-tabs" role="tablist" aria-label="作品を選択">
+        <div class="works-tabs" role="tablist" data-reveal aria-label="作品を選択">
           <button class="works-tab works-tab--box is-active" type="button" role="tab" aria-selected="true" data-index="0" aria-label="1: SHIBUTU">
             <span class="works-tab__icon" aria-hidden="true"></span><span class="works-tab__no">1</span>
           </button>
@@ -62,7 +64,7 @@
         </div>
 
         <div class="works-carousel">
-          <article class="work-slide" data-index="0">
+          <article class="work-slide" data-reveal data-index="0">
             <a class="work-slide__media" href="works/shibutu.html">
               <img src="assets/figma/shibutu.jpg" alt="SHIBUTU 化粧品パッケージの作品写真" />
               <span class="work-slide__frame" aria-hidden="true"></span>
@@ -71,7 +73,7 @@
             <p class="work-slide__caption">Branding/Package/Space　社会デザインII「化粧品のデザイン」</p>
           </article>
 
-          <article class="work-slide" data-index="1">
+          <article class="work-slide" data-reveal data-index="1">
             <a class="work-slide__media" href="works/palette-world.html">
               <img src="assets/figma/app.jpg" alt="Palette World アプリの作品画像" />
               <span class="work-slide__frame" aria-hidden="true"></span>
@@ -80,7 +82,7 @@
             <p class="work-slide__caption">Experience/App　エクスペリエンスデザイン</p>
           </article>
 
-          <article class="work-slide" data-index="2">
+          <article class="work-slide" data-reveal data-index="2">
             <div class="work-slide__media work-slide__media--empty">
               <img src="assets/figma/card-left.svg" alt="" />
               <span class="work-slide__frame" aria-hidden="true"></span>
@@ -109,24 +111,27 @@
 
         <!-- 写真・名前・プロフィール。名前は写真の上に少し重ねる -->
         <div class="about__intro">
-          <div class="about__photo">
+          <div class="about__photo" data-reveal>
             <img src="assets/about/profile-photo.jpg" width="4096" height="2731" alt="KUROKI AOI の後ろ姿の写真" loading="lazy" decoding="async" />
           </div>
-          <p class="about__name">KUROKI AOI</p>
+          <p class="about__name" data-reveal>KUROKI AOI</p>
           <div class="about__text">
-            <p class="about__profile">多摩美術大学情報デザイン学科情報デザインコース　1年。<br />2007年　神奈川県生まれ。</p>
+            <p class="about__profile" data-reveal>多摩美術大学情報デザイン学科情報デザインコース　1年。<br />2007年　神奈川県生まれ。</p>
             <!-- 自己紹介の文章（段落を増やすときは <p class="about__desc"> を足す。
-                 1行あけたい段落には about__desc--gap を付ける） -->
-            <p class="about__desc">見慣れた景色を、はじめて訪れた場所のように眺めること。<br />わたしのデザインは、そこから始まります。</p>
-            <p class="about__desc">毎日使っている道具、通り過ぎていく看板、いつのまにか当たり前になった習慣。慣れて見えなくなったものの中に、小さな違和感や、まだ言葉になっていない問題、そして「好き」が隠れていると思っています。</p>
-            <p class="about__desc">気づいたことを、平面・立体・映像・インターフェース、そしてことばや物語まで、枠にとらわれずいちばん届くかたちにする。必要なところに、必要なだけ。<br />だれにでも届いて、受け取ったひとりが「ここにいていい」と感じられるもの。それがだれかの手に渡る瞬間のために、つくっています。</p>
-            <p class="about__desc">人の思いを汲み取り、人の力をまとめあげるアートディレクターを目指しています。</p>
-            <p class="about__desc about__desc--gap">あいのはなしがしたい。</p>
+                 1行あけたい段落には about__desc--gap を付ける）。
+                 about__vision は、文章をひとまとまりで表示するための入れ物（見た目は変わらない） -->
+            <div class="about__vision" data-reveal>
+              <p class="about__desc">見慣れた景色を、はじめて訪れた場所のように眺めること。<br />わたしのデザインは、そこから始まります。</p>
+              <p class="about__desc">毎日使っている道具、通り過ぎていく看板、いつのまにか当たり前になった習慣。慣れて見えなくなったものの中に、小さな違和感や、まだ言葉になっていない問題、そして「好き」が隠れていると思っています。</p>
+              <p class="about__desc">気づいたことを、平面・立体・映像・インターフェース、そしてことばや物語まで、枠にとらわれずいちばん届くかたちにする。必要なところに、必要なだけ。<br />だれにでも届いて、受け取ったひとりが「ここにいていい」と感じられるもの。それがだれかの手に渡る瞬間のために、つくっています。</p>
+              <p class="about__desc">人の思いを汲み取り、人の力をまとめあげるアートディレクターを目指しています。</p>
+              <p class="about__desc about__desc--gap">あいのはなしがしたい。</p>
+            </div>
           </div>
         </div>
 
         <!-- 最後のあいさつと連絡先 -->
-        <div class="about__closing">
+        <div class="about__closing" data-reveal>
           <p class="about__thanks">Thank you!</p>
           <p class="about__contact">contact：<a href="mailto:kurokuroaoi508@gmail.com">kurokuroaoi508@gmail.com</a></p>
         </div>
@@ -134,10 +139,11 @@
       </div>
     </main>
 
-    <footer class="footer"><p>© 2026 KUROKI AOI</p></footer>
+    <!-- ページ下の余白（文字は入れない） -->
+    <footer class="footer"></footer>
 
-    <script src="js/main.js?v=20261203-label-fix"></script>
+    <script src="js/main.js?v=20261204-reveal"></script>
     <script src="js/hero-grainy.js?v=20261130-4"></script>
-    <script src="js/archive.js?v=20261204-images"></script>
+    <script src="js/archive.js?v=20261204-reveal"></script>
   </body>
 </html>
