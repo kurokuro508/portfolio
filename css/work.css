@@ -1,0 +1,1287 @@
+/* =========================================================
+   作品ページ（works/*.html）用
+   色・文字・--u（1440px 幅を基準にした単位）などは style.css の共通設定を使う
+   数字は Figma「SHIBUTU」（幅 1440）の px
+   ========================================================= */
+
+/* ---------- ヘッダー：画面上部に固定。トップページの ARCHIVE / ABOUT へのリンク ---------- */
+.work-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--header-h);
+  background: var(--bg);
+}
+
+.work-nav {
+  position: relative;
+  max-width: 1440px;
+  height: 100%;
+  margin-inline: auto;
+}
+
+/* 文字の位置は Figma と同じ（-ARCHIVE は x=1060、-ABOUT は x=1284） */
+.work-nav__link {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: flex-start;
+  height: calc(33 * var(--u));
+  padding: calc(1 * var(--u)) calc(14 * var(--u)) 0;
+  font-family: var(--font-en);
+  font-size: calc(24 * var(--u));
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* -SELECTED WORKS はトップページのヘッダーと同じ位置 */
+.work-nav__link--works {
+  left: calc(785 * var(--u));
+}
+
+.work-nav__link--archive {
+  left: calc((1060 - 14) * var(--u));
+}
+
+.work-nav__link--about {
+  left: calc((1284 - 14) * var(--u));
+}
+
+/* ホバー：トップページと同じく、青い四角が左→右に伸びて文字が白くなる */
+.work-nav__link::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: var(--blue);
+  color: var(--light);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+
+.work-nav__link:hover::before,
+.work-nav__link:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.work-nav__link:focus-visible {
+  outline: none;
+}
+
+
+/* ---------- メイン写真（横幅いっぱい） ---------- */
+.work-hero {
+  padding-top: calc(137 * var(--u)); /* 写真の上端 */
+}
+
+/* 写真：横幅いっぱい・高さ 736 の窓で切り抜く（Figma のマスクと同じ範囲） */
+.work-hero__image {
+  height: calc(736 * var(--u));
+  overflow: hidden;
+  background: var(--light);
+}
+
+.work-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25.9%; /* Figma と同じ切り取り位置 */
+}
+
+/* 作品の基本情報：左にジャンル、中央に作品名、右に制作時期 */
+.work-meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  margin-top: calc(43 * var(--u));
+  padding: 0 calc(32 * var(--u)) 0 calc(43 * var(--u));
+  font-family: var(--font-en);
+  font-size: max(11px, calc(16 * var(--u)));
+  line-height: 1;
+  color: var(--ink);
+}
+
+.work-meta :where(p, h1) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0.08em; /* Figma 1.28px */
+}
+
+.work-meta__title {
+  text-align: center;
+  transform: translateX(calc(-5.5 * var(--u))); /* 左右の余白の差を打ち消して、画面の中央にそろえる */
+}
+
+.work-meta__date {
+  text-align: right;
+  letter-spacing: 0.15em; /* Figma 2.4px */
+}
+
+/* ---------- 完成写真：幅 1097（左 58）、すき間 16 ----------
+   各写真の大きさは HTML の style="--w; --h"（Figma の px）、切り取り位置は --pos */
+.work-photos {
+  padding-top: calc(123 * var(--u));
+}
+
+.work-gallery {
+  --gap: calc(16 * var(--u));
+  display: grid;
+  gap: var(--gap);
+  width: calc(1097 * var(--u));
+  margin-left: calc(58 * var(--u));
+}
+
+.work-gallery + .work-gallery {
+  margin-top: var(--gap);
+}
+
+/* 1段目：左に縦長 1枚（2行分）、右に横長 2枚 */
+.work-gallery--a {
+  grid-template-columns: 473fr 607fr;
+  grid-template-rows: repeat(2, calc(343 * var(--u)));
+}
+
+.work-gallery__item--tall {
+  grid-row: span 2;
+}
+
+/* 2段目：横長 2枚 */
+.work-gallery--b {
+  grid-template-columns: 649fr 422fr;
+  grid-template-rows: calc(372 * var(--u));
+}
+
+.work-gallery__item {
+  margin: 0;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.work-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+
+/* ---------- 画像を入れる枠（今は灰色の仮の四角）----------
+   style="--w; --h" で縦横比を決める。中に <img> を入れると枠いっぱいに切り抜いて表示 */
+.work-media {
+  aspect-ratio: var(--w) / var(--h);
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- -PROCESS（制作の流れ）/ -REFLECTION（ふりかえり） ---------- */
+.work-process {
+  margin-top: calc(97 * var(--u));
+  font-family: var(--font-en);
+  font-size: max(12px, calc(14 * var(--u)));
+  line-height: 2.06;
+  letter-spacing: 0.12em; /* Figma 1.68px（14px のとき） */
+  color: var(--ink);
+}
+
+.work-process .section-label h2,
+.work-reflection .section-label h2 {
+  font-weight: 600;
+}
+
+.work-reflection {
+  margin-top: calc(159 * var(--u));
+  padding-bottom: calc(200 * var(--u));
+}
+
+/* 余白のリセット（:where は優先度 0 なので、下の個別の指定がそのまま効く） */
+:where(.work-process) :where(p, ul, figure, blockquote) {
+  margin: 0;
+}
+
+:where(.work-process) ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* 「・」付きの箇条書き。2行目は「・」の後ろにそろえる */
+.work-process li {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.work-process li::before {
+  content: "・";
+}
+
+/* 青い文字（強調） */
+.is-accent {
+  color: var(--blue);
+}
+
+strong.is-accent {
+  font-weight: 600;
+}
+
+/* 課題の説明 */
+.process-intro {
+  max-width: calc(1328 * var(--u));
+  margin: calc(55 * var(--u)) 0 0 calc(58 * var(--u));
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: 1.89;
+}
+
+.process-intro > p:first-child {
+  line-height: 1.5;
+}
+
+.process-intro__theme {
+  margin-top: calc(7 * var(--u));
+  font-weight: 600;
+  color: var(--blue);
+  text-indent: 1em; /* Figma の先頭の全角スペース */
+}
+
+/* コンセプト：左に画像 612、右に文章 */
+.process-concept {
+  display: grid;
+  grid-template-columns: calc(612 * var(--u)) 1fr;
+  column-gap: calc(46 * var(--u));
+  margin: calc(74 * var(--u)) calc(33 * var(--u)) 0 calc(75 * var(--u));
+  line-height: calc(30 / 14);
+}
+
+.process-concept__text {
+  padding-top: calc(21 * var(--u));
+}
+
+.process-concept__copy {
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: calc(30 / 18);
+}
+
+.process-concept__brand {
+  margin: calc(24 * var(--u)) 0 0 calc(185 * var(--u));
+  font-size: max(20px, calc(32 * var(--u)));
+  line-height: calc(30 / 32);
+}
+
+.process-concept__body {
+  max-width: calc(671 * var(--u));
+  margin-top: calc(68 * var(--u));
+}
+
+.process-concept__body:last-child {
+  max-width: calc(623 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+
+/* 「好きだと思う理由を」の右に、理由の箇条書きを並べる */
+.process-concept__reason {
+  display: grid;
+  grid-template-columns: calc(185 * var(--u)) 1fr;
+}
+
+.process-concept__reason ul {
+  font-size: max(12px, calc(15 * var(--u)));
+  line-height: calc(30 / 15);
+}
+
+/* 日付ごとのまとまり：日付 → 一言 → 画像 + 説明 */
+.process-step--midterm {
+  --date-x: 78;
+  --lead-x: 107;
+  --figure-x: 71;
+  --figure-w: 1297;
+  margin-top: calc(95 * var(--u));
+}
+
+.process-step--final {
+  --date-x: 71;
+  --lead-x: 118;
+  --figure-x: 118;
+  --figure-w: 1214;
+  margin-top: calc(151 * var(--u));
+}
+
+.process-step--final .process-step__lead {
+  margin-top: calc(11 * var(--u));
+}
+
+.process-step__date {
+  margin: 0 0 0 calc(var(--date-x) * var(--u));
+  font-size: max(13px, calc(18 * var(--u)));
+  font-weight: 400;
+  line-height: 2.06;
+  color: #000;
+}
+
+.process-step__lead {
+  margin: calc(3 * var(--u)) 0 0 calc(var(--lead-x) * var(--u));
+  color: #000;
+}
+
+.process-figure {
+  width: calc(var(--figure-w) * var(--u));
+  margin: calc(7 * var(--u)) 0 0 calc(var(--figure-x) * var(--u));
+}
+
+.process-figure figcaption {
+  margin-top: calc(8 * var(--u));
+  font-size: max(11px, calc(13 * var(--u)));
+  text-align: right;
+  color: #000;
+}
+
+/* 中間発表のスライド5枚：横に同じ大きさで並べる（すき間 16） */
+.process-figure--slides {
+  margin-top: calc(97 * var(--u));
+}
+
+.process-slides {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(16 * var(--u));
+}
+
+.process-slides img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--light);
+}
+
+.process-figure--slides figcaption {
+  margin-top: calc(24 * var(--u));
+}
+
+/* 最終講評の画像：一言のすぐ下に置き、説明は左下 */
+.process-step--final .process-figure {
+  margin-top: 0;
+}
+
+/* 灰色の四角の上に、A4 のキャプションを重ねる。
+   Figma（四角 1214×340 の中で 左 691・上 13・幅 231）を % にして、どの画面幅でも同じ位置に */
+.process-figure__frame {
+  position: relative;
+}
+
+.process-figure__note {
+  position: absolute;
+  top: calc(13 / 340 * 100%);
+  left: calc(691 / 1214 * 100%);
+  width: calc(231 / 1214 * 100%);
+  height: auto;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
+}
+
+.process-step--final .process-figure figcaption {
+  padding-left: calc(37 * var(--u));
+  color: var(--ink);
+  text-align: left;
+}
+
+/* フィードバック〜製作：幅 1116（左 166） */
+.process-detail {
+  width: calc(1116 * var(--u));
+  margin: calc(197 * var(--u)) 0 0 calc(166 * var(--u));
+}
+
+.process-detail__row {
+  display: grid;
+  align-items: start;
+}
+
+/* 1行目：文章 599 + 画像 517 */
+.process-detail__row--feedback {
+  grid-template-columns: calc(599 * var(--u)) 1fr;
+}
+
+.process-detail__row--feedback .process-detail__text {
+  padding-right: calc(36 * var(--u));
+}
+
+/* 講評でもらった言葉：左に青い太線 */
+.process-quote {
+  padding-left: calc(21 * var(--u));
+  border-left: calc(14 * var(--u)) solid var(--blue);
+}
+
+.process-quote + p {
+  margin-top: calc(32 * var(--u));
+}
+
+.process-points {
+  margin-top: calc(22 * var(--u));
+  color: var(--blue);
+}
+
+.process-points + p {
+  margin-top: calc(31 * var(--u));
+}
+
+/* 2行目：画像 564 + 文章 */
+.process-detail__row--making {
+  grid-template-columns: calc(564 * var(--u)) 1fr;
+  column-gap: calc(63 * var(--u));
+  margin-top: calc(59 * var(--u));
+}
+
+.process-detail__row--making .process-detail__text {
+  max-width: calc(464 * var(--u));
+  padding-top: calc(21 * var(--u));
+}
+
+/* 何枚かの画像を、高さをそろえて横に並べる（縦横比はそのまま・切らない）。
+   列の幅（fr）は Figma の画像の幅 → 同じ高さになる */
+.process-photos {
+  display: grid;
+  align-items: start;
+}
+
+.process-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--light);
+}
+
+/* 2行目の左：Blender の画面 269 + 図面 283（すき間 12） */
+.process-photos--pair {
+  grid-template-columns: 269fr 283fr;
+  gap: calc(12 * var(--u));
+  padding-top: calc(72 * var(--u));
+}
+
+/* 3行目：224 + 349 + 275 + 221（すき間 16） */
+.process-photos--four {
+  grid-template-columns: 224fr 349fr 275fr 221fr;
+  gap: calc(16 * var(--u));
+  margin-top: calc(128 * var(--u));
+}
+
+/* 空行 1行分あけて段落を分ける */
+.process-detail__row--making p + p {
+  margin-top: 2.06em;
+}
+
+
+/* ---------- スマホ ---------- */
+@media (max-width: 767px) {
+  .work-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding-right: 12px;
+  }
+
+  .work-nav__link {
+    position: relative;
+    top: auto;
+    left: auto;
+    height: auto;
+    padding: 2px 6px;
+    font-size: 11px;
+    transform: none;
+  }
+
+  .work-hero {
+    padding-top: calc(var(--header-h) + 16px);
+  }
+
+  /* 写真は横幅いっぱいのまま、Figma と同じ縦横比 */
+  .work-hero__image {
+    height: auto;
+    aspect-ratio: 1440 / 736;
+  }
+
+  /* 作品名を上に大きく、その下にジャンル（左）と制作時期（右） */
+  .work-meta {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title title"
+      "category date";
+    row-gap: 10px;
+    margin-top: 20px;
+    padding: 0 16px;
+  }
+
+  .work-meta__title {
+    grid-area: title;
+    font-size: 16px;
+    transform: none;
+  }
+
+  .work-meta__category {
+    grid-area: category;
+  }
+
+  .work-meta__date {
+    grid-area: date;
+  }
+
+  .work-photos {
+    padding-top: 40px;
+  }
+
+  /* 写真は1列に並べ、Figma の縦横比のまま表示 */
+  .work-gallery,
+  .work-gallery--a,
+  .work-gallery--b {
+    --gap: 8px;
+    width: auto;
+    margin-inline: 16px;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .work-gallery__item--tall {
+    grid-row: auto;
+  }
+
+  .work-gallery__item {
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  /* -PROCESS / -REFLECTION：すべて1列、左右 16px の余白 */
+  .work-process {
+    margin-top: 64px;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+  }
+
+  .work-reflection {
+    margin-top: 64px;
+    padding-bottom: 80px;
+  }
+
+  .process-intro,
+  .process-concept,
+  .process-step__date,
+  .process-figure,
+  .process-detail {
+    width: auto;
+    max-width: none;
+    margin-inline: 16px;
+  }
+
+  .process-step__lead {
+    margin: 4px 16px 0;
+  }
+
+  .process-intro {
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  .process-concept,
+  .process-detail__row--feedback,
+  .process-detail__row--making {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .process-concept {
+    margin-top: 40px;
+  }
+
+  .process-concept__text,
+  .process-detail__row--making .process-detail__text {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .process-concept__copy {
+    font-size: 15px;
+  }
+
+  .process-concept__brand {
+    margin: 8px 0 0;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .process-concept__body {
+    max-width: none;
+    margin-top: 24px;
+  }
+
+  .process-concept__body:last-child {
+    max-width: none;
+    margin-top: 8px;
+  }
+
+  .process-concept__reason {
+    grid-template-columns: 1fr;
+  }
+
+  .process-concept__reason ul {
+    font-size: 13px;
+  }
+
+  .process-step--midterm,
+  .process-step--final {
+    margin-top: 48px;
+  }
+
+  .process-step__date {
+    font-size: 16px;
+  }
+
+  .process-figure,
+  .process-step--final .process-figure {
+    margin-top: 12px;
+  }
+
+  .process-figure figcaption {
+    font-size: 11px;
+  }
+
+  .process-step--final .process-figure figcaption {
+    margin-top: 6px;
+    padding-left: 0;
+  }
+
+  .process-detail {
+    margin-top: 32px;
+  }
+
+  .process-detail__row--feedback .process-detail__text {
+    padding-right: 0;
+  }
+
+  .process-detail__row--feedback .process-detail__text > * + * {
+    margin-top: 16px;
+  }
+
+  .process-quote {
+    padding-left: 12px;
+    border-left-width: 6px;
+  }
+
+  .process-detail__row--making {
+    margin-top: 24px;
+  }
+
+  /* スライドは2列（表紙だけ横いっぱい） */
+  .process-slides {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .process-slides img:first-child {
+    grid-column: span 2;
+  }
+
+  .process-figure--slides figcaption {
+    margin-top: 6px;
+  }
+
+  .process-photos--pair {
+    gap: 8px;
+    padding-top: 0;
+  }
+
+  /* 製作の様子の4枚は2枚ずつ。各行の2枚の高さがそろうように、幅を縦横比で分ける
+     （数字は 横÷縦：1.088 + 1.698 / 1.333 + 1.074） */
+  .process-photos--four {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .process-photos--four img:nth-child(1) {
+    width: calc((100% - 8px) * 1.088 / (1.088 + 1.698));
+  }
+
+  .process-photos--four img:nth-child(2) {
+    width: calc((100% - 8px) * 1.698 / (1.088 + 1.698));
+  }
+
+  .process-photos--four img:nth-child(3) {
+    width: calc((100% - 8px) * 1.333 / (1.333 + 1.074));
+  }
+
+  .process-photos--four img:nth-child(4) {
+    width: calc((100% - 8px) * 1.074 / (1.333 + 1.074));
+  }
+}
+
+/* =========================================================
+   パレットワールド（works/palette-world.html）
+   数字は Figma「パレットワールド」（幅 1440）の px
+   ========================================================= */
+
+/* メイン写真：Figma と同じ大きさ・位置に置いて切り抜く（数字は HTML の --img-*） */
+.work-hero__image--placed {
+  position: relative;
+}
+
+.work-hero__image--placed img {
+  position: absolute;
+  left: calc(var(--img-x) * var(--u));
+  top: calc(var(--img-y) * var(--u));
+  width: calc(var(--img-w) * var(--u));
+  max-width: none;
+  height: calc(var(--img-h) * var(--u));
+  object-fit: cover;
+}
+
+/* 共同製作者・ロゴ・ポスター：Figma の位置にそのまま置く（上端 = 基本情報の下 y=932） */
+.pw-intro {
+  position: relative;
+  max-width: 1440px;
+  height: calc((1705 - 932) * var(--u)); /* 次の -PROCESS（y=1705）の手前まで */
+  margin-inline: auto;
+}
+
+.pw-intro__credit {
+  position: absolute;
+  left: calc(194 * var(--u));
+  top: calc((1346 - 932) * var(--u));
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: max(11px, calc(16 * var(--u)));
+  line-height: 1;
+  letter-spacing: 0.15em; /* Figma 2.4px */
+  color: var(--ink);
+}
+
+/* ロゴ：816×361 の枠。中のパーツは枠に対する % で置く */
+.pw-logo {
+  position: absolute;
+  left: calc(43 * var(--u));
+  top: calc((1308 - 932) * var(--u));
+  width: calc(816 * var(--u));
+  aspect-ratio: 816 / 361;
+  overflow: hidden;
+  container-type: inline-size; /* 中の文字や丸の大きさを枠の幅（cqw）で決める */
+}
+
+.pw-logo__part,
+.pw-logo__dot {
+  position: absolute;
+}
+
+.pw-logo__part img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pw-logo__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pw-logo__dot img {
+  flex: none;
+  width: calc(21.377 / 816 * 100cqw);
+  max-width: none;
+  height: calc(16.928 / 816 * 100cqw);
+  transform: rotate(var(--rot));
+}
+
+.pw-logo__kana {
+  position: absolute;
+  inset: 74.24% -16.42% 13.57% 54.41%;
+  font-family: var(--font-en);
+  font-size: calc(24 / 816 * 100cqw);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.15em; /* Figma 3.6px */
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pw-intro__poster {
+  position: absolute;
+  left: calc(835 * var(--u));
+  top: calc((1066 - 932) * var(--u));
+  width: calc(412 * var(--u));
+  aspect-ratio: 412 / 583;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.pw-intro__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* スマホ：共同製作者 → ロゴ → ポスターの順に縦に並べる */
+@media (max-width: 767px) {
+  .pw-intro {
+    --lw: calc((100vw - 32px) / 0.64); /* ロゴ枠の幅：文字の部分（枠の約 64%）が画面幅に収まる大きさ */
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 40px 16px 64px;
+    overflow-x: clip;
+  }
+
+  .pw-intro__credit,
+  .pw-logo,
+  .pw-intro__poster {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
+  .pw-intro__credit {
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+  }
+
+  /* ロゴ枠の上下左右の余白を詰めて、文字の部分だけが見えるようにする */
+  .pw-logo {
+    flex: none;
+    width: var(--lw);
+    margin: calc(var(--lw) * -0.13) 0 calc(var(--lw) * -0.04) calc(var(--lw) * -0.18);
+  }
+
+  .pw-intro__poster {
+    width: min(100%, 320px);
+    margin: 24px auto 0;
+  }
+}
+
+/* ---------- 企画の概要・アプリ開発・ワークショップ（.pw-body）----------
+   PC：中の .pw-abs を Figma と同じ位置に置く（HTML の style の数字 = Figma の px）
+     --x：左から / --y：ページ上端から（この枠の上端が y=1705）/ --w：幅 / --h：高さ */
+.pw-body {
+  position: relative;
+  max-width: 1440px;
+  height: calc((4358 - 1705) * var(--u)); /* 一番下の画像（宣伝ポスター）の下端まで */
+  margin-inline: auto;
+  font-family: var(--font-en);
+  color: var(--ink);
+}
+
+.pw-body :where(p, h2, figure, figcaption, ul, li) {
+  margin: 0;
+  padding: 0;
+}
+
+.pw-body :where(ul) {
+  list-style: none;
+}
+
+.pw-body strong {
+  font-weight: 700;
+}
+
+/* まとまり（section / figure など）は PC では枠を作らず、中身を .pw-body の座標で置く */
+.pw-sec,
+.pw-fig,
+.pw-keys,
+.pw-key,
+.pw-row,
+.pw-grid2,
+.pw-group {
+  display: contents;
+}
+
+.pw-abs {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc((var(--y) - 1705) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+
+img.pw-abs,
+.pw-crop {
+  height: calc(var(--h) * var(--u));
+  object-fit: cover;
+}
+
+/* 写真の一部（スマホ画面）だけを切り抜いて見せる枠 */
+.pw-crop {
+  display: block;
+  overflow: hidden;
+}
+
+.pw-crop img {
+  position: absolute;
+  left: -280.07%;
+  top: -37.37%;
+  width: 460.91%;
+  height: 137.48%;
+}
+
+/* 文字の大きさ（Figma の px × --u。小さい画面でも読める最小の大きさを max() で決める） */
+.pw-lead {
+  font-size: max(12px, calc(15 * var(--u)));
+  line-height: 2; /* 30px */
+  letter-spacing: 0.12em;
+}
+
+.pw-key__word,
+.pw-key__x {
+  font-size: max(16px, calc(24 * var(--u)));
+  line-height: 1.25; /* 30px */
+  letter-spacing: 0.12em;
+}
+
+.pw-key__text {
+  font-size: max(10px, calc(13 * var(--u)));
+  line-height: calc(30 / 13);
+  letter-spacing: 0.12em;
+  color: #000;
+}
+
+.pw-summary {
+  font-size: max(11px, calc(14 * var(--u)));
+  line-height: calc(30 / 14);
+  letter-spacing: 0.12em;
+}
+
+.pw-heading {
+  font-size: max(22px, calc(34 * var(--u)));
+  font-weight: 500;
+  line-height: 1.21;
+  letter-spacing: 0.08em;
+}
+
+.pw-text {
+  font-size: max(11px, calc(14 * var(--u)));
+  line-height: calc(22.5 / 14);
+  letter-spacing: 0.08em;
+}
+
+.pw-text p + p {
+  margin-top: calc(22.5 / 14 * 1em); /* 1行分あける */
+}
+
+.pw-cap {
+  font-size: max(9px, calc(11 * var(--u)));
+  line-height: calc(15 / 11);
+  letter-spacing: 0.02em;
+}
+
+.pw-cap--use {
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: 2.5; /* 30px */
+  letter-spacing: 0.12em;
+}
+
+.pw-note {
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: 1.875; /* 22.5px */
+  letter-spacing: 0.08em;
+}
+
+.pw-credit {
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: 2; /* 24px */
+  letter-spacing: 0.12em;
+  color: var(--gray-text);
+}
+
+/* ストーリーのイラスト：2×2 に並べ、下に説明 */
+.pw-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(3 * var(--u)) calc(6 * var(--u));
+}
+
+.pw-story__grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pw-story figcaption {
+  width: calc(460 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+
+/* ---------- -PROCESS（パレットワールド） ---------- */
+.pw-process {
+  margin-top: calc((4770 - 4358) * var(--u)); /* 宣伝ポスターの下端 → -PROCESS の帯 */
+}
+
+.pw-process__body {
+  margin-top: calc(72 * var(--u));
+  padding-left: calc(88 * var(--u));
+}
+
+.pw-process__course,
+.pw-process__theme {
+  font-size: max(13px, calc(16 * var(--u)));
+  letter-spacing: 0.12em;
+}
+
+.pw-process__course {
+  line-height: 1.5;
+}
+
+.pw-process__theme {
+  margin-top: calc(7 * var(--u));
+  line-height: 1.89;
+}
+
+.pw-process__text {
+  margin-top: calc(57 * var(--u));
+  color: #000;
+}
+
+/* 「などに着目し、」は、上の2行の続きとして右側に置く */
+.pw-process__then {
+  margin-left: calc((784 - 88) * var(--u));
+}
+
+.pw-process__result {
+  margin-top: calc(27 * var(--u));
+  margin-left: calc(33 * var(--u));
+  font-weight: 500;
+}
+
+/* ---------- スマホ・タブレット（1023px 以下）：上から順に縦に並べる ---------- */
+@media (max-width: 1023px) {
+  .pw-body {
+    max-width: 720px;
+    height: auto;
+    padding: 0 16px;
+  }
+
+  .pw-abs {
+    position: static;
+    width: auto;
+  }
+
+  img.pw-abs {
+    width: 100%;
+    height: auto;
+  }
+
+  .pw-sec {
+    display: block;
+    margin-top: 64px;
+  }
+
+  .pw-overview {
+    margin-top: 0;
+  }
+
+  .pw-fig {
+    display: block;
+    margin-top: 24px;
+  }
+
+  .pw-fig figcaption {
+    margin-top: 8px;
+  }
+
+  .pw-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* 横に並べた画像の高さがそろうように、縦横比（--w / --h）の割合で幅を分ける */
+  .pw-row > img {
+    flex: calc(var(--w) / var(--h)) 1 0;
+    min-width: 0;
+  }
+
+  .pw-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pw-grid2 img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .pw-group {
+    display: block;
+  }
+
+  /* 文字 */
+  .pw-lead {
+    font-size: 14px;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+  }
+
+  .pw-heading {
+    font-size: 22px;
+  }
+
+  .pw-text,
+  .pw-summary {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+  }
+
+  .pw-cap {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .pw-note,
+  .pw-credit {
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+  }
+
+  .pw-note {
+    margin-top: 12px;
+  }
+
+  .pw-credit {
+    margin-top: 4px;
+  }
+
+  /* キーワード：左に言葉、右に説明 */
+  .pw-keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px 20px;
+    align-items: baseline;
+    margin-top: 24px;
+  }
+
+  .pw-key {
+    display: contents;
+  }
+
+  .pw-key__word {
+    font-size: 18px;
+  }
+
+  .pw-key__text {
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+  }
+
+  .pw-key__x {
+    display: none;
+  }
+
+  .pw-summary {
+    margin-top: 24px;
+  }
+
+  /* 実際の使用画面（切り抜き） */
+  .pw-use {
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .pw-crop {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 150px;
+    height: auto;
+    aspect-ratio: 150 / 283;
+  }
+
+  .pw-cap--use {
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .pw-story {
+    margin-top: 24px;
+  }
+
+  .pw-story__grid {
+    gap: 4px;
+  }
+
+  .pw-story figcaption {
+    width: auto;
+    margin-top: 8px;
+  }
+
+  .pw-ui .pw-row + img {
+    margin-top: 8px;
+  }
+
+  .pw-ar-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+
+  .pw-ar-notes .pw-note {
+    margin-top: 4px;
+  }
+
+  /* コミュニケーションの予測：2枚 + 1枚 */
+  .pw-comm__images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .pw-journey figcaption,
+  .pw-ws-poster figcaption {
+    margin: 0 0 8px;
+  }
+
+  .pw-ws-poster img {
+    width: min(60%, 240px);
+  }
+
+  /* -PROCESS */
+  .pw-process {
+    margin-top: 80px;
+  }
+
+  .pw-process__body {
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  .pw-process__course,
+  .pw-process__theme {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .pw-process__theme {
+    margin-top: 4px;
+  }
+
+  .pw-process__text {
+    margin-top: 24px;
+  }
+
+  .pw-process__then,
+  .pw-process__result {
+    margin-left: 0;
+  }
+
+  .pw-process__result {
+    margin-top: 16px;
+  }
+}

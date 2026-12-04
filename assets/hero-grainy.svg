@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1982.75 1352.42">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #d8dee1;
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" y="43.38" width="1919.82" height="1082.7"/>
+    </clipPath>
+  </defs>
+  <g class="cls-3">
+    <ellipse class="cls-2" cx="1301.29" cy="676.21" rx="676.07" ry="681.47" transform="translate(476.7983 1888.9891) rotate(-83.2492)"/>
+  </g>
+</svg>

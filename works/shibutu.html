@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SHIBUTU — 化粧品のデザイン（KUROKI AOI Portfolio）" />
+    <title>SHIBUTU — KUROKI AOI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600&display=swap"
+    />
+    <!-- サイト共通の設定（色・文字・--u など） + 作品ページ用 -->
+    <link rel="stylesheet" href="../css/style.css?v=20261204-work" />
+    <link rel="stylesheet" href="../css/work.css?v=20261204-8" />
+    <script src="../js/work.js?v=20261204-1" defer></script>
+  </head>
+  <body class="work-page">
+    <!-- ヘッダー：トップページの SELECTED WORKS / ARCHIVE / ABOUT へ戻る -->
+    <header class="work-header">
+      <nav class="work-nav" aria-label="メインナビゲーション">
+        <a class="work-nav__link work-nav__link--works" href="../index.html#works" data-label="-SELECTED WORKS">-SELECTED WORKS</a>
+        <a class="work-nav__link work-nav__link--archive" href="../index.html#archive" data-label="-ARCHIVE">-ARCHIVE</a>
+        <a class="work-nav__link work-nav__link--about" href="../index.html#about" data-label="-ABOUT">-ABOUT</a>
+      </nav>
+    </header>
+
+    <main class="work">
+      <!-- ===== メイン写真 + 作品の基本情報 ===== -->
+      <section class="work-hero" aria-labelledby="work-title">
+        <div class="work-hero__image">
+          <img src="../assets/works/shibutu/main.jpg" width="2048" height="1365" alt="白いミニチュアの部屋に、本やマグカップと SHIBUTU の化粧品が置かれた展示" />
+        </div>
+        <!-- 左：ジャンル / 中央：作品名 / 右：制作時期 -->
+        <div class="work-meta">
+          <p class="work-meta__category">Branding/Package/Space</p>
+          <h1 id="work-title" class="work-meta__title">「SHIBUTU」</h1>
+          <p class="work-meta__date">2026年10月（製作期間：一ヶ月間）</p>
+        </div>
+      </section>
+
+      <!-- ===== 完成写真 ===== -->
+      <section class="work-photos" aria-label="完成した作品の写真">
+        <div class="work-gallery work-gallery--a">
+          <figure class="work-gallery__item work-gallery__item--tall" style="--w: 473; --h: 702; --pos: 50% 50%">
+            <img src="../assets/works/shibutu/display-front.jpg" width="2762" height="4096" alt="壁に設置された展示の正面と、下に貼られた説明の紙" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="work-gallery__item" style="--w: 607; --h: 343; --pos: 50% 52%">
+            <img src="../assets/works/shibutu/palette.jpg" width="2048" height="1365" alt="白い机の上に置かれた化粧品のパレットとブラシ" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="work-gallery__item" style="--w: 607; --h: 343; --pos: 50% 43.5%">
+            <img src="../assets/works/shibutu/stage.jpg" width="2048" height="1365" alt="SHIBUTU のロゴが浮かぶ白い部屋の展示" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+
+        <div class="work-gallery work-gallery--b">
+          <figure class="work-gallery__item" style="--w: 649; --h: 372; --pos: 50% 0%">
+            <img src="../assets/works/shibutu/display-side.jpg" width="2048" height="1365" alt="壁の展示を斜めから見たところ" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="work-gallery__item" style="--w: 422; --h: 372; --pos: 50% 41%">
+            <img src="../assets/works/shibutu/palette-closeup.jpg" width="2731" height="4096" alt="化粧品のパレットのアップ" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 制作の流れ（-PROCESS） =====
+           灰色の四角（work-media）は画像を入れる場所。
+           画像ができたら、四角の中に <img src="../assets/works/shibutu/〇〇.jpg" alt="説明" /> を入れると、
+           四角の大きさのまま切り抜いて表示されます -->
+      <section class="work-process" aria-labelledby="process-title">
+        <div class="section-label"><h2 id="process-title" data-label="-PROCESS">-PROCESS</h2></div>
+
+        <!-- 課題の説明 -->
+        <div class="process-intro">
+          <p>情報デザインコース三年 社会デザインII「化粧品のデザイン」への有志参加。</p>
+          <p class="process-intro__theme">「美しいと思う化粧品を、そして、それを届ける舞台を作ってください。」</p>
+          <p>という課題のもと、10月6日より化粧品のブランディングから提案及び商品モックアップと45cm立方ショーウィンドウを製作した。</p>
+        </div>
+
+        <!-- コンセプト：左に画像、右に文章 -->
+        <div class="process-concept">
+          <div class="work-media" style="--w: 612; --h: 431"></div>
+          <div class="process-concept__text">
+            <p class="process-concept__copy">ただ、そこにある。</p>
+            <p class="process-concept__brand">SHIBUTU</p>
+            <p class="process-concept__body">
+              ゲスト講師黒谷優美氏に問われた「自分の好きな空間」という切り口から、<br />
+              <strong class="is-accent">個人の机の上</strong>をモチーフに決定。
+            </p>
+            <div class="process-concept__reason">
+              <p>好きだと思う理由を</p>
+              <ul>
+                <li>情報量が多い</li>
+                <li>誰かに見せるために整えられたわけではなく、<br />個人によって自然に作られた空間</li>
+              </ul>
+            </div>
+            <p class="process-concept__body">
+              と分析し、空間は<span class="is-accent">「机の上」</span>。商品は<span class="is-accent">「机の上に転がっている状態が自然に見える化粧品」</span>。<span class="is-accent">「誰かに見せるためではなく、自分のための、ただ自然にそこにある化粧品ブランド」</span>として内容を詰めていった。
+            </p>
+          </div>
+        </div>
+
+        <!-- 10月13日 中間発表 -->
+        <div class="process-step process-step--midterm">
+          <h3 class="process-step__date">10月13日　中間発表</h3>
+          <p class="process-step__lead">決まったブランディングを発表、フィードバックを貰った。この時点で化粧品のプロダクトを迷っていたので相談。</p>
+          <!-- 中間発表のスライド5枚（横に並べる） -->
+          <figure class="process-figure process-figure--slides">
+            <div class="process-slides">
+              <img src="../assets/works/shibutu/slide-02-cover.jpg" width="1200" height="675" alt="スライド：表紙「ただ、そこにある。SHIBUTU」" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/slide-03-desk.jpg" width="1200" height="675" alt="スライド：机の上の写真を並べたページ" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/slide-04-concept.jpg" width="1200" height="675" alt="スライド：コンセプト「評価を人に預けない」" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/slide-05-showcase-sketch.jpg" width="1200" height="675" alt="スライド：ショーウィンドウのスケッチ" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/slide-06-package-sketch.jpg" width="1200" height="675" alt="スライド：パッケージのスケッチ" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>実際のプレゼン資料。机の上の写真はAIでイメージを生成。</figcaption>
+          </figure>
+
+          <div class="process-detail">
+            <!-- 1行目：フィードバック（左）+ 画像（右） -->
+            <div class="process-detail__row process-detail__row--feedback">
+              <div class="process-detail__text">
+                <blockquote class="process-quote">
+                  <p>・現時点で空間は白黒を想定しているが、その白黒グレーにも意味が出てくるため、全体を白で統一したらどうか。</p>
+                  <p>・プロダクトはもっと遊んでも大丈夫。机の上の雑貨の形にしてしまうとか。</p>
+                </blockquote>
+                <p>などのFBをいただき、改善。</p>
+                <ul class="process-points">
+                  <li>全体を白で統一した、机の上をモチーフとした空間</li>
+                  <li>机の上に転がっている雑貨をモチーフとした複数のプロダクト</li>
+                </ul>
+                <p>を改めて製作開始。</p>
+              </div>
+              <div class="work-media" style="--w: 517; --h: 319"></div>
+            </div>
+
+            <!-- 2行目：画像（左）+ 製作方法（右） -->
+            <div class="process-detail__row process-detail__row--making">
+              <!-- Blender の画面と、ショーウィンドウの図面（高さをそろえて2枚並べる） -->
+              <div class="process-photos process-photos--pair">
+                <img src="../assets/works/shibutu/blender-mug.jpg" width="900" height="496" alt="Blender でマグカップをモデリングしている画面" loading="lazy" decoding="async" />
+                <img src="../assets/works/shibutu/showcase-plan.jpg" width="900" height="474" alt="ショーウィンドウの正面図と上面図" loading="lazy" decoding="async" />
+              </div>
+              <div class="process-detail__text">
+                <p>
+                  机の上を演出する小物は統一感を出すため、全て白のフィラメントを使用した<span class="is-accent">積層式3Dプリンター</span>での印刷、<br />
+                  プロダクトは半透明を表現するため、<span class="is-accent">光造形式3Dプリンター</span>での印刷を決定。
+                </p>
+                <p>AIを活用しながら、全てBlenderにてモデリング。</p>
+                <p>光造形式3DプリンターはTAMALABOのサービスを使用した。</p>
+              </div>
+            </div>
+
+            <!-- 3行目：製作の様子（高さをそろえて4枚並べる） -->
+            <div class="process-photos process-photos--four">
+              <img src="../assets/works/shibutu/blender-case.jpg" width="900" height="827" alt="Blender でモデリングした化粧品のケース" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/printing.jpg" width="900" height="530" alt="3Dプリンターでマグカップを印刷しているところ" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/showcase-box.jpg" width="900" height="675" alt="白いショーウィンドウの箱に本とマグカップを置いたところ" loading="lazy" decoding="async" />
+              <img src="../assets/works/shibutu/blender-room.jpg" width="900" height="838" alt="Blender で作ったショーウィンドウの中の部屋" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 10月27日 展示、最終講評 -->
+        <div class="process-step process-step--final">
+          <h3 class="process-step__date">10月27日　展示、最終講評</h3>
+          <p class="process-step__lead">ひたすらモデリング、印刷、配置を繰り返し、展示及び最終講評へ。</p>
+          <figure class="process-figure">
+            <div class="process-figure__frame">
+              <div class="work-media" style="--w: 1214; --h: 340"></div>
+              <!-- 展示に添えた A4 のキャプション（灰色の四角の上に重ねる） -->
+              <img class="process-figure__note" src="../assets/works/shibutu/caption-a4.jpg" width="800" height="1131" alt="展示に添えた A4 のキャプション（SHIBUTU の説明文）" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>ゲスト講師黒谷優美氏、担当教授三沢紫乃氏</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== ふりかえり（-REFLECTION）：中身はデザインが決まったらここに入れる ===== -->
+      <section class="work-reflection" aria-labelledby="reflection-title">
+        <div class="section-label"><h2 id="reflection-title" data-label="-REFLECTION">-REFLECTION</h2></div>
+      </section>
+    </main>
+
+    <footer class="footer"><p>© 2026 KUROKI AOI</p></footer>
+  </body>
+</html>

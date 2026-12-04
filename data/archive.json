@@ -1,0 +1,177 @@
+[
+  {
+    "video": "assets/archive/2026-graphic-oc-poster.mp4",
+    "poster": "assets/archive/2026-graphic-oc-poster.jpg",
+    "width": 720,
+    "height": 1280,
+    "title": "プログラミング基礎展示ポスター",
+    "category": "Motion",
+    "year": 2026,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2026-graphic-lucky-honey.jpg",
+    "width": 1200,
+    "height": 847,
+    "title": "ラッキー！ハニー！",
+    "category": "Graphic",
+    "year": 2025,
+    "images": [
+      {"src": "assets/archive/process/2026-graphic-lucky-honey/rough.jpg", "width": 2000, "height": 1412, "caption": "ラフ"}
+    ],
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2026-graphic-hito-wo-miru.jpg",
+    "width": 1200,
+    "height": 1253,
+    "title": "人を見る",
+    "category": "Graphic",
+    "year": 2026,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/illustration/2026-illustration-quincy-charon.jpg",
+    "width": 1200,
+    "height": 675,
+    "title": "Illustrations",
+    "category": "Illustration",
+    "year": 2026,
+    "crop": false,
+    "caption": "Quincy & Charon",
+    "images": [
+      {"src": "assets/archive/illustration/26e.jpg", "width": 1200, "height": 675, "caption": ""},
+      {"src": "assets/archive/illustration/2a262e162aa42dd7.jpg", "width": 1200, "height": 649, "caption": ""},
+      {"src": "assets/archive/illustration/0000.png", "width": 847, "height": 1200, "caption": ""},
+      {"src": "assets/archive/illustration/o.jpg", "width": 848, "height": 1200, "caption": ""}
+    ],
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2026-object-shibutu.jpg",
+    "width": 1200,
+    "height": 800,
+    "title": "iroiro",
+    "category": "Object",
+    "year": 2026,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2026-object-tamapipa.jpg",
+    "width": 1200,
+    "height": 776,
+    "title": "たまびぱ",
+    "category": "Object",
+    "year": 2026,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2026-graphic-staff-logo.jpg",
+    "width": 1200,
+    "height": 677,
+    "title": "STAFF",
+    "category": "Graphic",
+    "year": 2026,
+    "crop": false,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2026-graphic-toshi.png",
+    "width": 1000,
+    "height": 1400,
+    "title": "都市と自然",
+    "category": "programming",
+    "year": 2026,
+    "images": [
+      {"src": "assets/archive/process/2026-graphic-toshi/2026-graphic-toshi-2.png", "width": 1000, "height": 1400, "caption": ""}
+    ],
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2025-illustration-hands-drawing.jpg",
+    "width": 945,
+    "height": 1347,
+    "title": "手のデッサン",
+    "category": "Illustration",
+    "year": 2025,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "video": "assets/archive/2026-motion-idd-logo.mp4",
+    "poster": "assets/archive/2026-motion-idd-logo.jpg",
+    "width": 1200,
+    "height": 408,
+    "title": "IDD ロゴアニメーション",
+    "category": "Motion",
+    "year": 2026,
+    "crop": false,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2025-graphic-zettai-ouja.jpg",
+    "width": 1200,
+    "height": 352,
+    "title": "絶対王者",
+    "category": "Graphic",
+    "year": 2025,
+    "crop": false,
+    "wide": true,
+    "description": "",
+    "process": []
+  },
+
+  {
+    "video": "assets/archive/2026-interface-grainy-blur-studio.mp4",
+    "poster": "assets/archive/2026-interface-grainy-blur-studio.jpg",
+    "width": 1200,
+    "height": 750,
+    "title": "Grainy Blur Studio",
+    "category": "Interface",
+    "year": 2026,
+    "crop": false,
+    "link": "works/grainy-blur-studio/grainy-blur-studio.html",
+    "linkLabel": "▶ 使ってみる",
+    "description": "",
+    "process": []
+  },
+
+  {
+    "src": "assets/archive/2025-graphic-im.jpg",
+    "width": 1200,
+    "height": 1565,
+    "title": "I'm..",
+    "category": "Graphic",
+    "year": 2025,
+    "images": [
+      {"src": "assets/archive/process/2025-graphic-im/IMG_0193.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-im/IMG_3784.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-im/IMG_8359.jpg", "width": 1600, "height": 1200, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-im/IMG_8828.jpg", "width": 1600, "height": 1200, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-im/IMG_8911.jpg", "width": 1600, "height": 1200, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-im/IMG_9976.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-im/IMG_9993.jpg", "width": 1620, "height": 2160, "caption": ""}
+    ],
+    "description": "",
+    "process": []
+  }
+]

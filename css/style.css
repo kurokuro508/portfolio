@@ -1,0 +1,1575 @@
+/* =========================================================
+   KUROKI AOI Portfolio — Figma「自分１」(22:89) 準拠
+   1440px のデザイン座標を --u（= 1px @1440幅）で縮尺
+   ========================================================= */
+
+:root {
+  --blue: #1f5ceb;
+  --ink: #03091f;
+  --gray-text: #6b6e75;
+  --light: #dbdbde;
+  --bg: #f6f5f5;
+  --placeholder: #d9d9d9;
+
+  --u: calc(min(100vw, 1440px) / 1440);
+
+  /* 固定ヘッダーの高さ（スマホで潰れないよう最低 28px） */
+  --header-h: max(calc(56 * var(--u)), 28px);
+
+  --font-en: "Inter", "Noto Sans JP", sans-serif;
+  --font-ja: "Noto Sans JP", "Inter", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ja);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+main,
+.site-header,
+.footer {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* ---------- Header
+   Figma上はヘッダーの帯なし（Hero がページ上端 7px から始まる）。
+   ナビが止まる場所として、場所を取らない透明な帯を画面上部に固定する ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--header-h);
+  background: transparent;
+  transition: background-color 0.3s;
+}
+
+/* Hero が見えている間は透明。Hero を過ぎたら背景色を付ける（main.js で付与） */
+.site-header.is-solid {
+  background: var(--bg);
+}
+
+/* 固定ヘッダーの分、リンク移動先がヘッダーに隠れないように */
+main section {
+  scroll-margin-top: var(--header-h);
+}
+
+/* Hero より下をまとめた板。背景色で、固定された Hero の背景を隠す。
+   flow-root：中の Works の margin-top が外にはみ出して透明なすき間にならないように */
+.page-cover {
+  display: flow-root;
+  background: var(--bg);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: calc(880 * var(--u));
+  margin-top: calc(7 * var(--u));
+  overflow: clip;
+}
+
+/* 背景: js/hero-grainy.js が WebGL で描く canvas。Hero と同じ位置・大きさ（上下だけ少し切れる）
+   描けない環境・描き始めるまではポスター画像（CSS 背景）が見える
+   画面に固定（position: fixed）して、スクロールしても動かない。
+   z-index: -1 で一番奥に置くので、Hero の文字はこの上を流れ、
+   Hero より下（.page-cover）の背景色がこれを隠していく */
+.hero__grain {
+  position: fixed;
+  top: calc(7 * var(--u)); /* .hero の margin-top と同じ */
+  left: 0;
+  right: 0;
+  z-index: -1;
+  width: min(100%, 1440px); /* main と同じ幅で中央に */
+  height: calc(880 * var(--u)); /* .hero の高さと同じ */
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  background: var(--bg) url("../assets/hero-grainy-poster-3.jpg") center / cover no-repeat;
+}
+
+.hero__grid {
+  position: absolute;
+  left: calc(172 * var(--u));
+  top: calc(-154 * var(--u));
+  width: calc(2407 * var(--u));
+  height: calc(1805 * var(--u));
+  pointer-events: none;
+}
+
+.hero__school {
+  position: absolute;
+  left: calc(64 * var(--u));
+  top: calc(591 * var(--u));
+  margin: 0;
+  font-family: var(--font-ja);
+  font-size: calc(24 * var(--u));
+  font-weight: 400;
+  color: var(--gray-text);
+  white-space: nowrap;
+}
+
+.hero__name {
+  position: absolute;
+  left: calc(40 * var(--u));
+  top: calc(650 * var(--u));
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: calc(300 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: calc(-9 * var(--u));
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* Figma のレイヤー描画モード「焼き込み（リニア）」＝ 背景 + 文字色 − 1 を再現する。
+   ・Safari: plus-darker がそのまま焼き込み（リニア）
+   ・Chrome / Firefox: 3枚重ねて計算する
+       ::before  文字の範囲全体を白の「差の絶対値」で反転（1 − 背景）
+       span      文字だけ、青の補色 #e0a314 を「加算」（plus-lighter）
+       ::after   もう一度反転 → 背景 − (1 − 青) = 背景 + 青 − 1
+     反転は文字の形ではなく四角で行うので、2回で背景は元通りになり、文字のふちも正しく混ざる
+   ・どちらも未対応のブラウザ: 乗算（近い見た目）
+   ※ h1 自体は重ね合わせの区切り（スタッキングコンテキスト）を作らないこと。作ると背景と混ざらなくなる */
+.hero__name > span {
+  position: relative; /* ::before → span → ::after の順に重ねるため */
+  mix-blend-mode: multiply;
+}
+
+@supports (mix-blend-mode: plus-lighter) {
+  .hero__name > span {
+    color: #e0a314; /* = 白 − var(--blue) #1f5ceb */
+    mix-blend-mode: plus-lighter;
+  }
+
+  .hero__name::before,
+  .hero__name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+  }
+}
+
+@supports (mix-blend-mode: plus-darker) {
+  .hero__name > span {
+    color: var(--blue);
+    mix-blend-mode: plus-darker;
+  }
+
+  .hero__name::before,
+  .hero__name::after {
+    content: none;
+  }
+}
+
+/* Hero navigation
+   各リンクは「Hero内の位置 → ページ最下部」まで伸びるトラックの中で sticky。
+   スクロールでヘッダーの高さまで来たら、そこで止まって固定される。 */
+body {
+  position: relative;
+}
+
+.hero-nav {
+  position: absolute;
+  inset: 0;
+  max-width: 1440px;
+  margin-inline: auto;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hero-nav__track {
+  position: absolute;
+  bottom: 0;
+}
+
+/* Hero の上端 = 7 ＋ Figma上のHero内座標 */
+.hero-nav__track--works {
+  left: calc(785 * var(--u));
+  top: calc((7 + 159) * var(--u));
+}
+
+.hero-nav__track--archive {
+  left: calc(1057 * var(--u));
+  top: calc((7 + 328) * var(--u));
+}
+
+.hero-nav__track--about {
+  left: calc(1267 * var(--u));
+  top: calc((7 + 381) * var(--u));
+}
+
+.hero-nav__link {
+  position: sticky;
+  top: calc((var(--header-h) - 33 * var(--u)) / 2); /* 固定帯の中で縦中央 */
+  display: flex;
+  align-items: flex-start;
+  height: calc(33 * var(--u));
+  padding: calc(1 * var(--u)) calc(14 * var(--u)) 0;
+  font-family: var(--font-en);
+  font-size: calc(24 * var(--u));
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.hero-nav__link--works {
+  width: calc(253 * var(--u));
+}
+
+/* ホバー: 青い四角が左→右に伸び、青の上の文字だけ白くなる */
+.hero-nav__link::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: var(--blue);
+  color: var(--light);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+
+.hero-nav__link:hover::before,
+.hero-nav__link:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-nav__link:focus-visible {
+  outline: none;
+}
+
+/* ---------- Section label ---------- */
+.section-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(39 * var(--u));
+  padding-left: calc(64 * var(--u));
+}
+
+.section-label h2 {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: calc(28 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.section-label--works h2 {
+  font-weight: 600;
+}
+
+/* セクション表示中: 青い帯（全幅）が左→右に伸び、帯の上の文字だけ #DBDBDE に（main.js で .is-inview を付与） */
+.section-label h2::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: calc(64 * var(--u));
+  background: var(--blue);
+  color: var(--light);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+  pointer-events: none;
+}
+
+.section-label.is-inview h2::before {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Selected Works
+   Figma「自分１（Works 1画面版）」準拠。見出し〜キャプションまで（デザイン上 718px）が
+   ヘッダー下の1画面に収まるよう、--wu は「横幅基準 --u」と「画面の高さ基準」の小さい方。
+   横位置は中央(720)からの距離で指定し、縮んでも中央に揃うようにする ---------- */
+:root {
+  --vh: 100vh;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --vh: 100svh;
+  }
+}
+
+.works {
+  --wu: min(var(--u), calc((var(--vh) - var(--header-h) - 16px) / 718));
+  margin-top: calc(115 * var(--u));
+}
+
+.works-tabs {
+  position: relative;
+  height: calc(60 * var(--wu));
+  margin-top: calc(24 * var(--wu));
+}
+
+.works-tab {
+  position: absolute;
+  top: calc(1 * var(--wu));
+  left: calc(50% + (var(--x) - 720) * var(--wu));
+  width: calc(var(--tw) * var(--wu));
+  height: calc(var(--th) * var(--wu));
+  color: #000;
+  transition: color 0.25s, transform 0.25s;
+}
+
+.works-tab:hover {
+  transform: translateY(calc(-4 * var(--wu)));
+}
+
+.works-tab.is-active {
+  color: var(--blue);
+}
+
+.works-tab:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* Figma: 1 = 501,58×58 / 2 = 689,65×65 / 3 = 890,40×58（中心 530・720・910） */
+.works-tab--box {
+  --x: 501;
+  --tw: 58;
+  --th: 58;
+}
+
+.works-tab--phone {
+  --x: 689;
+  --tw: 65;
+  --th: 65;
+  top: calc(-2 * var(--wu));
+}
+
+.works-tab--plain {
+  --x: 890;
+  --tw: 40;
+  --th: 58;
+}
+
+.works-tab__icon {
+  position: absolute;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / 100% 100% no-repeat;
+  mask: var(--icon) center / 100% 100% no-repeat;
+}
+
+.works-tab--box .works-tab__icon {
+  --icon: url("../assets/figma/icon-box.svg");
+  inset: 0;
+}
+
+/* Figma: inset 3.42% 22.05% 8.58% 17.95% */
+.works-tab--phone .works-tab__icon {
+  --icon: url("../assets/figma/icon-smartphone.svg");
+  inset: 3.42% 22.05% 8.58% 17.95%;
+}
+
+.works-tab__no {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-en);
+  font-size: calc(18 * var(--wu));
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* スマホの画面部分（ホームボタンより上）の中央 */
+.works-tab--phone .works-tab__no {
+  inset: 3.42% 22.05% 12% 17.95%;
+}
+
+/* Carousel
+   Figma: 左 -490,0 770×526 / 中央 380,12 680×465 / 右 1160,0 770×526 */
+.works-carousel {
+  position: relative;
+  height: calc(570 * var(--wu));
+  margin-top: calc(24 * var(--wu));
+}
+
+/* 左右のスライドが画面の外にはみ出した分を切る。
+   切らないとスマホでページの横幅が広がり、固定した Hero の背景がずれる。
+   1440px より広い画面では、はみ出したスライドを見せたいので切らない */
+@media (max-width: 1440px) {
+  .works {
+    overflow-x: clip;
+  }
+}
+
+.work-slide {
+  --x: 1160;
+  --y: 0;
+  --w: 770;
+  --h: 526;
+  --gap: 24;
+  position: absolute;
+  left: calc(50% + (var(--x) - 720) * var(--wu));
+  top: calc(var(--y) * var(--wu));
+  width: calc(var(--w) * var(--wu));
+  transition: left 0.7s cubic-bezier(0.65, 0, 0.35, 1), top 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.work-slide.is-prev {
+  --x: -490;
+}
+
+.work-slide.is-active {
+  --x: 380;
+  --y: 12;
+  --w: 680;
+  --h: 465;
+  --gap: 14;
+}
+
+.work-slide.is-jump,
+.work-slide.is-jump .work-slide__media,
+.work-slide.is-jump .work-slide__caption {
+  transition: none;
+}
+
+.work-slide__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(var(--h) * var(--wu));
+  overflow: hidden;
+  background: var(--placeholder);
+  transition: height 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.work-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.work-slide[data-index="0"] .work-slide__media img {
+  object-position: 65% 57%;
+}
+
+.work-slide:not(.is-active) .work-slide__media {
+  cursor: pointer;
+}
+
+.work-slide.is-active a.work-slide__media:hover img {
+  transform: scale(1.03);
+}
+
+/* Figma: 中央カード内 left 40 / top 29 / 602×408
+   ホバーで表示。左上の角から「上辺→右・左辺→下」、右下の角から「下辺→左・右辺→上」に伸びる */
+.work-slide__frame {
+  --bw: calc(4 * var(--wu));
+  --draw: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  position: absolute;
+  inset: calc(29 * var(--wu)) calc(39 * var(--wu)) calc(28 * var(--wu)) calc(40 * var(--wu));
+  pointer-events: none;
+}
+
+.work-slide__frame::before,
+.work-slide__frame::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0 solid var(--blue);
+  opacity: 0;
+  transition: width var(--draw), height var(--draw), opacity 0s linear 0.5s;
+}
+
+.work-slide__frame::before {
+  top: 0;
+  left: 0;
+  border-top-width: var(--bw);
+  border-left-width: var(--bw);
+}
+
+.work-slide__frame::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--bw);
+  border-bottom-width: var(--bw);
+}
+
+.work-slide__title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-en);
+  font-size: calc(32 * var(--wu));
+  font-weight: 500;
+  letter-spacing: calc(2.56 * var(--wu));
+  color: var(--blue);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.work-slide.is-active .work-slide__media:hover .work-slide__frame::before,
+.work-slide.is-active .work-slide__media:hover .work-slide__frame::after,
+.work-slide.is-active .work-slide__media:focus-visible .work-slide__frame::before,
+.work-slide.is-active .work-slide__media:focus-visible .work-slide__frame::after {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: width var(--draw), height var(--draw), opacity 0s;
+}
+
+.work-slide.is-active .work-slide__media:hover .work-slide__title,
+.work-slide.is-active .work-slide__media:focus-visible .work-slide__title {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.25s; /* 枠が伸びてから文字 */
+}
+
+.work-slide__media:focus-visible {
+  outline: none;
+}
+
+/* タッチ端末（ホバーできない）は中央の作品に常に表示 */
+@media (hover: none) {
+  .work-slide.is-active .work-slide__frame::before,
+  .work-slide.is-active .work-slide__frame::after {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+
+  .work-slide.is-active .work-slide__title {
+    opacity: 1;
+  }
+}
+
+.work-slide__caption {
+  margin: calc(var(--gap) * var(--wu)) 0 0;
+  min-height: calc(20 * var(--wu));
+  font-family: var(--font-en);
+  font-size: calc(20 * var(--wu));
+  line-height: 1;
+  letter-spacing: calc(1.6 * var(--wu));
+  color: #000;
+  white-space: nowrap;
+  width: fit-content; /* ホバー範囲を文字の幅だけに */
+  transition: color 0.3s, margin 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 最初は黒。写真 or 文字にマウスが乗ったら青（中央の作品） */
+.work-slide.is-active .work-slide__media:hover + .work-slide__caption,
+.work-slide.is-active .work-slide__media:focus-visible + .work-slide__caption,
+.work-slide.is-active .work-slide__caption:hover {
+  color: var(--blue);
+}
+
+/* タッチ端末は中央の作品を常に青 */
+@media (hover: none) {
+  .work-slide.is-active .work-slide__caption {
+    color: var(--blue);
+  }
+}
+
+/* ---------- Archive
+   メイソンリー（js/archive.js が列を作って画像を入れる）
+   列の数は --cols：PC 4 / タブレット 3 / スマホ（〜600px）2。JS もこの値を読む ---------- */
+.archive {
+  margin-top: calc(220 * var(--u));
+  background: var(--bg); /* #F6F5F5 */
+}
+
+.archive .section-label {
+  height: calc(34 * var(--u));
+}
+
+.archive-grid {
+  --cols: 4;
+  --gap: 12px; /* 列の間と縦の間隔（同じ値）。JS もこの値で下端をそろえる */
+  --stack: 12px; /* コレクションの「後ろのカード」がずれる幅。JS もこの値で高さを計算する */
+  display: flex;
+  align-items: flex-start; /* 列の上端をそろえる */
+  gap: var(--gap);
+  margin-top: calc(63 * var(--u));
+  padding-inline: var(--gap); /* 左右の余白も間隔と同じ（PC 12px / スマホ 8px） */
+}
+
+@media (max-width: 1024px) {
+  .archive-grid {
+    --cols: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .archive-grid {
+    --cols: 2;
+    --gap: 8px;
+    --stack: 8px;
+  }
+}
+
+.archive-col {
+  flex: 1 1 0; /* 列の幅をそろえる */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.archive-item {
+  position: relative; /* 動画をポスター画像の上に重ねるため */
+  overflow: hidden;
+  background: var(--light); /* 画像を読み込む前の仮の色 #DBDBDE */
+}
+
+/* 高さは JS が決める。伸ばした分は左右を切って、中心を合わせる（動画も同じ） */
+.archive-item img,
+.archive-item video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 動画はポスター画像の上に重ねて、最初は透明。
+   再生が始まったら（.is-playing）表示する → 再生前・読み込み中はポスターが見える */
+.archive-item video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.archive-item video.is-playing {
+  opacity: 1;
+}
+
+/* ポスターがない動画は、最初から動画を表示する */
+.archive-item--video:not(:has(img)) video {
+  opacity: 1;
+}
+
+/* ホバーの「四角い枠」：Selected Works と同じ動き
+   左上の角から「上辺→右・左辺→下」、右下の角から「下辺→左・右辺→上」に伸びる */
+.archive-item__frame {
+  --bw: max(1.5px, calc(2 * var(--u))); /* 線の太さ（1440px のとき 2px） */
+  --draw: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  position: absolute;
+  inset: max(10px, calc(18 * var(--u))); /* 作品の端からの余白 */
+  pointer-events: none;
+}
+
+.archive-item__frame::before,
+.archive-item__frame::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0 solid var(--blue);
+  opacity: 0;
+  transition: width var(--draw), height var(--draw), opacity 0s linear 0.5s;
+}
+
+.archive-item__frame::before {
+  top: 0;
+  left: 0;
+  border-top-width: var(--bw);
+  border-left-width: var(--bw);
+}
+
+.archive-item__frame::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--bw);
+  border-bottom-width: var(--bw);
+}
+
+/* ホバーのタイトル：枠の中央に青い文字 */
+.archive-item__title {
+  position: absolute;
+  inset: max(10px, calc(18 * var(--u)));
+  display: grid;
+  place-items: center;
+  padding: 0 1em;
+  font-family: var(--font-en);
+  font-size: max(14px, calc(20 * var(--u)));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--blue);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.archive-item img,
+.archive-item video {
+  transition: transform 0.6s ease, opacity 0.3s ease;
+}
+
+/* マウスが使える端末だけ。スマホ（タップ）では出さない */
+@media (hover: hover) {
+  .archive-item:hover img,
+  .archive-item:hover video {
+    transform: scale(1.03); /* 少しだけ拡大 */
+  }
+
+  .archive-item:hover .archive-item__frame::before,
+  .archive-item:hover .archive-item__frame::after {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    transition: width var(--draw), height var(--draw), opacity 0s;
+  }
+
+  .archive-item:hover .archive-item__title {
+    opacity: 1;
+    transition: opacity 0.4s ease 0.25s; /* 枠が伸びてから文字 */
+  }
+}
+
+/* ---------- コレクション（"items" がある作品）
+   後ろに2枚のカードが重なって見えるようにする。
+   作品の箱の中で、表紙（ボタン）を左下に置き、右上にずらしたカードを2枚 ::before / ::after で描く ---------- */
+.archive-item--collection {
+  overflow: visible;
+  background: none;
+}
+
+.archive-item--collection::before,
+.archive-item--collection::after {
+  content: "";
+  position: absolute;
+  outline: 1px solid var(--bg); /* カードどうしの境目 */
+  outline-offset: -1px;
+}
+
+/* いちばん奥のカード（右上にいちばんずれる） */
+.archive-item--collection::before {
+  inset: 0 0 var(--stack) var(--stack);
+  background: #d6d6db;
+}
+
+/* まん中のカード */
+.archive-item--collection::after {
+  inset: calc(var(--stack) / 2);
+  background: #b9b9c0;
+}
+
+/* 作品のボタン（クリックで詳細が開く）。コレクションでは表紙として左下に置く */
+.archive-item__inner {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1; /* カードより手前 */
+  display: block;
+  width: calc(100% - var(--stack));
+  height: calc(100% - var(--stack));
+  overflow: hidden;
+  background: var(--light);
+  outline: 1px solid var(--bg);
+}
+
+/* ふつうの作品（コレクション以外）は、ボタンが作品の箱いっぱいに広がる */
+.archive-item:not(.archive-item--collection) > .archive-item__inner {
+  width: 100%;
+  height: 100%;
+  outline: 0;
+}
+
+/* 右下の「8 works」 */
+.archive-item__count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--light);
+  background: var(--blue);
+  pointer-events: none;
+}
+
+/* スマホではサムネが小さいので、枚数の表示も小さく */
+@media (max-width: 600px) {
+  .archive-item__count {
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+}
+
+/* キーボードで選んだときも、ホバーと同じ枠とタイトルを出す */
+.archive-item__inner:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.archive-item__inner:focus-visible .archive-item__frame::before,
+.archive-item__inner:focus-visible .archive-item__frame::after {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: width var(--draw), height var(--draw), opacity 0s;
+}
+
+.archive-item__inner:focus-visible .archive-item__title {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.25s;
+}
+
+/* ---------- 作品の詳細（js/archive.js が作る <dialog>）----------
+   上から：メイン画像（コレクションはスライド）→ 作品名・分野・年・説明 → Process の画像
+   画面いっぱいに開き、中は縦にスクロールする */
+/* 開いている間は、後ろのページをスクロールさせない */
+html.is-modal-open {
+  overflow: hidden;
+}
+
+.archive-modal {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto; /* 中身が長いときは、モーダルの中だけスクロール */
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.archive-modal[open] {
+  animation: archive-modal-in 0.3s ease;
+}
+
+.archive-modal::backdrop {
+  background: transparent;
+}
+
+@keyframes archive-modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 上の段：「1 / 8」（コレクションのとき）と閉じるボタン。スクロールしても上に残る */
+.archive-modal__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px max(8px, calc(24 * var(--u)));
+  font-family: var(--font-en);
+  background: var(--bg);
+}
+
+.archive-modal__count {
+  margin: 0 0 0 max(8px, calc(40 * var(--u)));
+  font-size: max(13px, calc(16 * var(--u)));
+  letter-spacing: 0.04em;
+  color: var(--gray-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 閉じるボタン：× を2本の線で描く */
+.archive-modal__close {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+}
+
+.archive-modal__close::before,
+.archive-modal__close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: background-color 0.2s;
+}
+
+.archive-modal__close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.archive-modal__close:hover::before,
+.archive-modal__close:hover::after {
+  background: var(--blue);
+}
+
+/* 中身：左右の余白 PC 170px（1440px のとき中身の幅 1100px）。
+   画面がもっと広いときは、最大 1100px で中央に置く */
+.archive-modal__body {
+  --pad: 170px;
+  width: min(1100px, 100% - var(--pad) * 2);
+  margin-inline: auto;
+  padding: 8px 0 max(64px, calc(120 * var(--u)));
+}
+
+@media (max-width: 1024px) {
+  .archive-modal__body {
+    --pad: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .archive-modal__body {
+    --pad: 20px;
+  }
+}
+
+/* メイン画像（動画）：幅いっぱい。縦長の作品は、画面の高さに収まる大きさで中央に置く。
+   --ratio（横 ÷ 縦）は JS が入れる */
+.archive-modal__hero {
+  margin: 0;
+}
+
+.archive-modal__media,
+.archive-modal__img {
+  display: block;
+  width: min(100%, (100svh - 140px) * var(--ratio, 1));
+  height: auto;
+  margin-inline: auto;
+  background: var(--light);
+}
+
+/* メイン画像の下に並べる、ほかの画像（archive.json の "images"）。大きさはメイン画像と同じ */
+.archive-modal__more {
+  display: flex;
+  flex-direction: column;
+  gap: max(24px, calc(40 * var(--u)));
+  margin-top: max(24px, calc(40 * var(--u)));
+}
+
+.archive-modal__more[hidden] {
+  display: none;
+}
+
+.archive-modal__more-item {
+  margin: 0;
+}
+
+.archive-modal__more-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--gray-text);
+}
+
+/* コレクションのスライド：画像と説明 + 前へ・次へ */
+.archive-modal__stage {
+  position: relative;
+}
+
+.archive-modal__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.archive-modal__img {
+  transition: opacity 0.25s ease;
+}
+
+/* width / height が無い画像は、もとの大きさ（画面に収まる範囲）で表示 */
+.archive-modal__img:not([style*="--ratio"]) {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 140px);
+}
+
+.archive-modal__img.is-loading {
+  opacity: 0;
+}
+
+.archive-modal__caption {
+  max-width: 40em;
+  font-size: max(12px, calc(14 * var(--u)));
+  line-height: 1.7;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* 前へ・次へ：く の字の矢印。PC・タブレットは画像の外（左右の余白）に置く */
+.archive-modal__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.archive-modal__nav--prev {
+  left: -56px;
+}
+
+.archive-modal__nav--next {
+  right: -56px;
+}
+
+.archive-modal__nav::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid var(--blue);
+  border-left: 2px solid var(--blue);
+  transform: translate(-30%, -50%) rotate(-45deg);
+}
+
+.archive-modal__nav--next::before {
+  transform: translate(-70%, -50%) rotate(135deg);
+}
+
+.archive-modal__nav:hover::before {
+  border-color: var(--ink);
+}
+
+/* スマホは余白が狭いので、画像の上（左右の端）に重ねる */
+@media (max-width: 600px) {
+  .archive-modal__nav {
+    background: rgb(246 245 245 / 0.8);
+  }
+
+  .archive-modal__nav--prev {
+    left: 0;
+  }
+
+  .archive-modal__nav--next {
+    right: 0;
+  }
+}
+
+/* 最初の1枚では「前へ」、最後の1枚では「次へ」を薄くして押せなくする */
+.archive-modal__nav:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.archive-modal__nav:disabled::before {
+  border-color: var(--blue);
+}
+
+/* 1枚だけのコレクションでは、前へ・次へを出さない */
+.archive-modal.is-single .archive-modal__nav {
+  visibility: hidden;
+}
+
+/* 作品名・分野・年・説明文 */
+.archive-modal__info {
+  margin-top: max(28px, calc(48 * var(--u)));
+}
+
+.archive-modal__title {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: max(20px, calc(28 * var(--u)));
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+
+.archive-modal__meta {
+  margin: 8px 0 0;
+  font-family: var(--font-en);
+  font-size: max(12px, calc(14 * var(--u)));
+  letter-spacing: 0.06em;
+  color: var(--gray-text);
+}
+
+.archive-modal__desc {
+  max-width: 44em;
+  margin: max(16px, calc(24 * var(--u))) 0 0;
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  white-space: pre-line; /* JSON の \n で改行できる */
+}
+
+/* "link" がある作品のボタン（例：▶ 使ってみる） */
+.archive-modal__link {
+  display: inline-block;
+  margin-top: max(16px, calc(24 * var(--u)));
+  padding: 8px 18px;
+  font-family: var(--font-en);
+  font-size: max(13px, calc(14 * var(--u)));
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--light);
+  background: var(--blue);
+  transition: background-color 0.2s;
+}
+
+.archive-modal__link:hover {
+  background: var(--ink);
+}
+
+/* hidden の要素は確実に隠す（display を指定している要素にも効くように） */
+.archive-modal [hidden],
+.archive-zoom [hidden] {
+  display: none;
+}
+
+/* ---------- Process：過程の画像（ジャスティファイド・レイアウト）
+   行と画像の幅は js/archive.js が計算する。すき間 12px ---------- */
+.archive-modal__process {
+  margin-top: max(48px, calc(80 * var(--u)));
+}
+
+.archive-modal__process-title {
+  margin: 0 0 16px;
+  font-family: var(--font-en);
+  font-size: max(13px, calc(14 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.archive-process {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.archive-process__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.archive-process__item {
+  flex: 0 1 auto; /* 小数点の誤差ではみ出さないように、少しだけ縮んでよい */
+  min-width: 0;
+  margin: 0;
+}
+
+.archive-process__open {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.archive-process__open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--light);
+  transition: opacity 0.2s;
+}
+
+@media (hover: hover) {
+  .archive-process__open:hover img {
+    opacity: 0.85;
+  }
+}
+
+.archive-process__caption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--gray-text);
+}
+
+/* ---------- Process の画像を1枚だけ大きく表示（詳細の上に重ねる <dialog>）---------- */
+.archive-zoom {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--bg);
+  cursor: zoom-out;
+}
+
+.archive-zoom[open] {
+  display: grid;
+  place-items: center;
+  animation: archive-modal-in 0.2s ease;
+}
+
+.archive-zoom::backdrop {
+  background: transparent;
+}
+
+.archive-zoom__close {
+  position: absolute;
+  top: 8px;
+  right: max(8px, calc(24 * var(--u)));
+}
+
+.archive-zoom__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 60px 20px 20px;
+}
+
+.archive-zoom__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100svh - 140px);
+}
+
+.archive-zoom__caption {
+  font-size: max(12px, calc(14 * var(--u)));
+  line-height: 1.7;
+  text-align: center;
+}
+
+.archive-modal button:focus-visible,
+.archive-modal a:focus-visible,
+.archive-zoom button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.archive-message {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gray-text);
+}
+
+/* ---------- About ---------- */
+.about {
+  margin-top: calc(160 * var(--u));
+}
+
+/* Figma「Desktop - 3」：数字は見出しの帯の下端（Figma の y=202）からの距離
+   写真と名前は決まった位置に置き（absolute）、文章は流れる配置にする
+   → 文章が長くなっても、下の Thank you! が自動で下にずれる */
+.about__intro {
+  position: relative;
+  min-height: calc(590 * var(--u)); /* 写真の下端まで */
+}
+
+/* 写真：403×414 の窓で切り抜く（Figma のマスクと同じ範囲） */
+.about__photo {
+  position: absolute;
+  left: calc(64 * var(--u));
+  top: calc(176 * var(--u));
+  width: calc(403 * var(--u));
+  height: calc(414 * var(--u));
+  overflow: hidden;
+  background: var(--light);
+}
+
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78.4% 50%; /* Figma と同じく、写真の右寄りを見せる */
+}
+
+/* 名前：写真の上に重ねる。幅 566 で「KUROKI / AOI」の2行になる */
+.about__name {
+  position: absolute;
+  left: calc(329 * var(--u));
+  top: calc(82 * var(--u));
+  z-index: 1;
+  width: calc(566 * var(--u));
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: calc(128 * var(--u));
+  font-weight: 800;
+  line-height: calc(130 * var(--u));
+  color: var(--blue);
+}
+
+.about__text {
+  width: calc(720 * var(--u));
+  margin-left: calc(612 * var(--u));
+  padding-top: calc(211 * var(--u));
+  font-family: var(--font-en);
+  color: #000;
+}
+
+.about__profile {
+  margin: 0;
+  font-size: max(13px, calc(20 * var(--u)));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.about__desc {
+  margin: calc(108 * var(--u)) 0 0; /* Figma：プロフィールの下 108 */
+  font-size: max(12px, calc(17 * var(--u)));
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.about__desc + .about__desc {
+  margin-top: 1em;
+}
+
+/* Thank you! と連絡先（中央ぞろえ） */
+.about__closing {
+  margin-top: calc(432 * var(--u)); /* 写真の下端から Thank you! まで */
+  text-align: center;
+}
+
+.about__thanks {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: max(24px, calc(40 * var(--u)));
+  font-weight: 800;
+  line-height: max(40px, calc(130 * var(--u)));
+  color: var(--blue);
+}
+
+.about__contact {
+  margin: calc(2 * var(--u)) 0 0;
+  font-family: var(--font-en);
+  font-size: max(13px, calc(20 * var(--u)));
+  font-weight: 500;
+  color: #000;
+}
+
+.about__contact a {
+  transition: color 0.2s;
+}
+
+.about__contact a:hover,
+.about__contact a:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--bg); /* 固定された Hero の背景を隠す */
+  padding: calc(160 * var(--u)) calc(64 * var(--u)) calc(48 * var(--u));
+  font-family: var(--font-en);
+  font-size: max(calc(16 * var(--u)), 12px);
+  color: var(--gray-text);
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767px) {
+  .hero-nav__link,
+  .work-slide__caption {
+    font-size: 11px;
+  }
+
+  .hero-nav__link {
+    top: calc((var(--header-h) - 17px) / 2);
+    width: var(--w);
+    height: auto;
+    padding: 2px 6px;
+  }
+
+  /* 文字は 11px で止まるので、幅比例の横位置だと重なる。
+     右端から ABOUT → ARCHIVE → SELECTED WORKS の順に、文字幅ぶんずらして並べる */
+  .hero-nav__track {
+    left: auto;
+    --gap: 6px;
+    --w-about: 5.4em;
+    --w-archive: 6.2em;
+    --w-works: 11em;
+    font-size: 11px; /* em を 11px 基準にする */
+  }
+
+  .hero-nav__track--about {
+    --w: var(--w-about);
+    right: 12px;
+  }
+
+  .hero-nav__track--archive {
+    --w: var(--w-archive);
+    right: calc(12px + var(--w-about) + var(--gap));
+  }
+
+  .hero-nav__track--works {
+    --w: var(--w-works);
+    right: calc(12px + var(--w-about) + var(--w-archive) + var(--gap) * 2);
+  }
+
+  .hero__school {
+    font-size: 10px;
+  }
+
+  .section-label,
+  .archive .section-label {
+    height: 28px;
+  }
+
+  .section-label h2 {
+    font-size: 14px;
+  }
+
+  .work-slide__caption {
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .works-carousel {
+    height: calc(570 * var(--wu) + 32px);
+  }
+
+  /* About：スマホでは「名前 → 写真 → 文章」の順に縦に並べる。
+     名前の2行目が写真に少しかかるようにして、PC と同じ重なりの雰囲気を残す */
+  .about__intro {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 32px 16px 0;
+  }
+
+  .about__name {
+    order: -1; /* HTML では写真のあとだが、スマホでは先に出す */
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-left: 32%;
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .about__photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 64%;
+    height: auto;
+    aspect-ratio: 403 / 414;
+    margin-top: -40px;
+  }
+
+  .about__text {
+    width: auto;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+
+  .about__desc {
+    margin-top: 24px;
+  }
+
+  .about__closing {
+    margin-top: 96px;
+    padding-inline: 16px;
+  }
+
+  .about__contact {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .work-slide,
+  .work-slide__media img,
+  .works-tab {
+    transition: none;
+  }
+
+  /* ARCHIVE：枠とタイトルは動かさずにパッと出す。拡大もしない */
+  .archive-item__frame::before,
+  .archive-item__frame::after,
+  .archive-item:hover .archive-item__frame::before,
+  .archive-item:hover .archive-item__frame::after,
+  .archive-item__title,
+  .archive-item:hover .archive-item__title {
+    transition: none;
+  }
+
+  .archive-item:hover img,
+  .archive-item:hover video {
+    transform: none;
+  }
+
+  .archive-item__inner:focus-visible .archive-item__frame::before,
+  .archive-item__inner:focus-visible .archive-item__frame::after,
+  .archive-item__inner:focus-visible .archive-item__title,
+  .archive-modal__img {
+    transition: none;
+  }
+
+  .archive-modal[open],
+  .archive-zoom[open] {
+    animation: none;
+  }
+
+  .archive-process__open img {
+    transition: none;
+  }
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="KUROKI AOI Portfolio — 多摩美術大学 情報デザイン学科" />
+    <title>KUROKI AOI — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css?v=20261204-images" />
+  </head>
+  <body>
+    <!-- Hero のナビ: スクロールでヘッダーまで上がったらそこで固定（position: sticky） -->
+    <nav class="hero-nav" aria-label="メインナビゲーション">
+      <div class="hero-nav__track hero-nav__track--works">
+        <a class="hero-nav__link hero-nav__link--works" href="#works" data-label="-SELECTED WORKS">-SELECTED WORKS</a>
+      </div>
+      <div class="hero-nav__track hero-nav__track--archive">
+        <a class="hero-nav__link" href="#archive" data-label="-ARCHIVE">-ARCHIVE</a>
+      </div>
+      <div class="hero-nav__track hero-nav__track--about">
+        <a class="hero-nav__link" href="#about" data-label="-ABOUT">-ABOUT</a>
+      </div>
+    </nav>
+
+    <header class="site-header" aria-label="サイトヘッダー"></header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <!-- 背景: grainy-blur-studio と同じ WebGL 描画をその場で動かす（js/hero-grainy.js）。
+             描けない環境では CSS 背景のポスター画像のまま -->
+        <canvas class="hero__grain" aria-hidden="true"></canvas>
+        <img class="hero__grid" src="assets/figma/grid-paper.svg" alt="" aria-hidden="true" />
+
+        <p class="hero__school">多摩美術大学 情報デザイン学科 情報デザインコース</p>
+        <h1 id="hero-title" class="hero__name"><span>KUROKI AOI</span></h1>
+      </section>
+
+      <!-- Hero より下：背景色付きの板。スクロールすると、固定された Hero の背景の上にかぶさっていく -->
+      <div class="page-cover">
+      <!-- Selected Works -->
+      <section id="works" class="works" aria-labelledby="works-title">
+        <div class="section-label section-label--works">
+          <h2 id="works-title" data-label="-SELECTED WORKS">-SELECTED WORKS</h2>
+        </div>
+
+        <div class="works-tabs" role="tablist" aria-label="作品を選択">
+          <button class="works-tab works-tab--box is-active" type="button" role="tab" aria-selected="true" data-index="0" aria-label="1: SHIBUTU">
+            <span class="works-tab__icon" aria-hidden="true"></span><span class="works-tab__no">1</span>
+          </button>
+          <button class="works-tab works-tab--phone" type="button" role="tab" aria-selected="false" data-index="1" aria-label="2: Palette World">
+            <span class="works-tab__icon" aria-hidden="true"></span><span class="works-tab__no">2</span>
+          </button>
+          <button class="works-tab works-tab--plain" type="button" role="tab" aria-selected="false" data-index="2" aria-label="3: 準備中">
+            <span class="works-tab__no">3</span>
+          </button>
+        </div>
+
+        <div class="works-carousel">
+          <article class="work-slide" data-index="0">
+            <a class="work-slide__media" href="works/shibutu.html">
+              <img src="assets/figma/shibutu.jpg" alt="SHIBUTU 化粧品パッケージの作品写真" />
+              <span class="work-slide__frame" aria-hidden="true"></span>
+              <span class="work-slide__title">SHIBUTU</span>
+            </a>
+            <p class="work-slide__caption">Branding/Package/Space　社会デザインII「化粧品のデザイン」</p>
+          </article>
+
+          <article class="work-slide" data-index="1">
+            <a class="work-slide__media" href="works/palette-world.html">
+              <img src="assets/figma/app.jpg" alt="Palette World アプリの作品画像" />
+              <span class="work-slide__frame" aria-hidden="true"></span>
+              <span class="work-slide__title">PALETTE WORLD</span>
+            </a>
+            <p class="work-slide__caption">Experience/App　エクスペリエンスデザイン</p>
+          </article>
+
+          <article class="work-slide" data-index="2">
+            <div class="work-slide__media work-slide__media--empty">
+              <img src="assets/figma/card-left.svg" alt="" />
+              <span class="work-slide__frame" aria-hidden="true"></span>
+              <span class="work-slide__title">COMING SOON</span>
+            </div>
+            <p class="work-slide__caption"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Archive -->
+      <section id="archive" class="archive" aria-labelledby="archive-title">
+        <div class="section-label">
+          <h2 id="archive-title" data-label="-ARCHIVE">-ARCHIVE</h2>
+        </div>
+
+        <!-- 中身は js/archive.js が data/archive.json を読んで作る（列と画像） -->
+        <div class="archive-grid"></div>
+      </section>
+
+      <!-- About（Figma「Desktop - 3」） -->
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="section-label">
+          <h2 id="about-title" data-label="-ABOUT">-ABOUT</h2>
+        </div>
+
+        <!-- 写真・名前・プロフィール。名前は写真の上に少し重ねる -->
+        <div class="about__intro">
+          <div class="about__photo">
+            <img src="assets/about/profile-photo.jpg" width="4096" height="2731" alt="KUROKI AOI の後ろ姿の写真" loading="lazy" decoding="async" />
+          </div>
+          <p class="about__name">KUROKI AOI</p>
+          <div class="about__text">
+            <p class="about__profile">多摩美術大学情報デザイン学科情報デザインコース　1年。<br />2007年　神奈川県生まれ。</p>
+            <!-- 自己紹介の文章をここに書く（段落を増やすときは <p class="about__desc"> を足す） -->
+            <p class="about__desc">ここに文章</p>
+          </div>
+        </div>
+
+        <!-- 最後のあいさつと連絡先 -->
+        <div class="about__closing">
+          <p class="about__thanks">Thank you!</p>
+          <p class="about__contact">contact：<a href="mailto:kurokuroaoi508@gmail.com">kurokuroaoi508@gmail.com</a></p>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="footer"><p>© 2026 KUROKI AOI</p></footer>
+
+    <script src="js/main.js?v=20261203-label-fix"></script>
+    <script src="js/hero-grainy.js?v=20261130-4"></script>
+    <script src="js/archive.js?v=20261204-images"></script>
+  </body>
+</html>
