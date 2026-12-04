@@ -7,6 +7,9 @@
     "title": "プログラミング基礎展示ポスター",
     "category": "Motion",
     "year": 2026,
+    "images": [
+      {"src": "assets/archive/process/2026-graphic-oc-poster/IMG_2819.jpg", "width": 2000, "height": 1673, "caption": ""}
+    ],
     "description": "",
     "process": []
   },
@@ -32,6 +35,13 @@
     "title": "人を見る",
     "category": "Graphic",
     "year": 2026,
+    "images": [
+      {"src": "assets/archive/process/2026-graphic-hito-wo-miru/IMG_2339.jpg", "width": 1500, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2026-graphic-hito-wo-miru/IMG_2608.jpg", "width": 2000, "height": 1600, "caption": ""},
+      {"src": "assets/archive/process/2026-graphic-hito-wo-miru/IMG_2617.jpg", "width": 1600, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2026-graphic-hito-wo-miru/dd.png", "width": 755, "height": 530, "caption": ""},
+      {"src": "assets/archive/process/2026-graphic-hito-wo-miru/ff.png", "width": 750, "height": 526, "caption": ""}
+    ],
     "description": "",
     "process": []
   },
@@ -62,6 +72,12 @@
     "title": "iroiro",
     "category": "Object",
     "year": 2026,
+    "images": [
+      {"src": "assets/archive/process/2026-object-shibutu/IMG_2678.jpg", "width": 2000, "height": 1254, "caption": ""},
+      {"src": "assets/archive/process/2026-object-shibutu/IMG_3582.jpg", "width": 1333, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2026-object-shibutu/logo-1.png", "width": 2000, "height": 925, "caption": ""},
+      {"src": "assets/archive/process/2026-object-shibutu/logo-2.png", "width": 2000, "height": 1561, "caption": ""}
+    ],
     "description": "",
     "process": []
   },
@@ -70,9 +86,15 @@
     "src": "assets/archive/2026-object-tamapipa.jpg",
     "width": 1200,
     "height": 776,
-    "title": "たまびぱ",
+    "title": "たまびば",
     "category": "Object",
     "year": 2026,
+    "images": [
+      {"src": "assets/archive/process/2026-object-tamapipa/IMG_2195.jpg", "width": 1493, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2026-object-tamapipa/IMG_2215.jpg", "width": 2000, "height": 1501, "caption": ""},
+      {"src": "assets/archive/process/2026-object-tamapipa/IMG_2216.jpg", "width": 1501, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2026-object-tamapipa/print-2.jpg", "width": 1999, "height": 1082, "caption": ""}
+    ],
     "description": "",
     "process": []
   },
@@ -107,9 +129,24 @@
     "src": "assets/archive/2025-illustration-hands-drawing.jpg",
     "width": 945,
     "height": 1347,
-    "title": "手のデッサン",
+    "title": "デッサン",
     "category": "Illustration",
     "year": 2025,
+    "images": [
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_0079.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_0191.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_0200.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_0221.jpg", "width": 2000, "height": 1500, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_0223.jpg", "width": 2000, "height": 1500, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_0231.jpg", "width": 2000, "height": 1425, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_6891.jpg", "width": 812, "height": 1024, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_7267.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_7579.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_7667.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_8193.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_8443.jpg", "width": 1215, "height": 1620, "caption": ""},
+      {"src": "assets/archive/process/2025-illustration-hands-drawing/IMG_9860.jpg", "width": 755, "height": 1024, "caption": ""}
+    ],
     "description": "",
     "process": []
   },
@@ -131,11 +168,20 @@
     "src": "assets/archive/2025-graphic-zettai-ouja.jpg",
     "width": 1200,
     "height": 352,
-    "title": "絶対王者",
+    "title": "体育祭ピンクブロック",
     "category": "Graphic",
     "year": 2025,
     "crop": false,
     "wide": true,
+    "images": [
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/01.jpg", "width": 2000, "height": 600, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/02.jpg", "width": 2000, "height": 1125, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/03.jpg", "width": 1500, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/04.jpg", "width": 1108, "height": 1477, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/05.jpg", "width": 2000, "height": 855, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/06.jpg", "width": 1125, "height": 2000, "caption": ""},
+      {"src": "assets/archive/process/2025-graphic-zettai-ouja/07.jpg", "width": 1500, "height": 2000, "caption": ""}
+    ],
     "description": "",
     "process": []
   },
@@ -159,7 +205,7 @@
     "src": "assets/archive/2025-graphic-im.jpg",
     "width": 1200,
     "height": 1565,
-    "title": "I'm..",
+    "title": "色彩構成",
     "category": "Graphic",
     "year": 2025,
     "images": [

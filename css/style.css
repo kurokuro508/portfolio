@@ -1310,7 +1310,7 @@ html.is-modal-open {
    → 文章が長くなっても、下の Thank you! が自動で下にずれる */
 .about__intro {
   position: relative;
-  min-height: calc(590 * var(--u)); /* 写真の下端まで */
+  min-height: calc((1224 - 202) * var(--u)); /* Thank you!（Figma の y=1224）の手前まで */
 }
 
 /* 写真：403×414 の窓で切り抜く（Figma のマスクと同じ範囲） */
@@ -1350,6 +1350,7 @@ html.is-modal-open {
   width: calc(720 * var(--u));
   margin-left: calc(612 * var(--u));
   padding-top: calc(211 * var(--u));
+  padding-bottom: calc(160 * var(--u)); /* 文章が長くなったときも、Thank you! との間をあける */
   font-family: var(--font-en);
   color: #000;
 }
@@ -1361,20 +1362,26 @@ html.is-modal-open {
   line-height: 1.5;
 }
 
+/* 自己紹介の文章：Figma x=671・幅 634、14px・行の高さ 30px */
 .about__desc {
-  margin: calc(108 * var(--u)) 0 0; /* Figma：プロフィールの下 108 */
-  font-size: max(12px, calc(17 * var(--u)));
+  width: calc(636 * var(--u));
+  margin: calc(120 * var(--u)) 0 0 calc((671 - 612) * var(--u)); /* プロフィールの下 120 */
+  font-size: max(12px, calc(14 * var(--u)));
   font-weight: 400;
-  line-height: 1.8;
+  line-height: calc(30 / 14);
 }
 
 .about__desc + .about__desc {
-  margin-top: 1em;
+  margin-top: 0; /* 段落の間はあけない（Figma と同じ） */
+}
+
+.about__desc--gap,
+.about__desc + .about__desc--gap {
+  margin-top: calc(30 / 14 * 1em); /* 1行分あける */
 }
 
 /* Thank you! と連絡先（中央ぞろえ） */
 .about__closing {
-  margin-top: calc(432 * var(--u)); /* 写真の下端から Thank you! まで */
   text-align: center;
 }
 
@@ -1518,7 +1525,19 @@ html.is-modal-open {
   }
 
   .about__desc {
-    margin-top: 24px;
+    width: auto;
+    margin: 24px 0 0;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .about__desc + .about__desc {
+    margin-top: 0;
+  }
+
+  .about__desc--gap,
+  .about__desc + .about__desc--gap {
+    margin-top: 1.9em;
   }
 
   .about__closing {
