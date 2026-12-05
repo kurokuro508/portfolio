@@ -785,10 +785,20 @@ body {
   line-height: 1.3;
   letter-spacing: 0.08em;
   text-align: center;
-  color: var(--blue);
-  opacity: 0;
-  transition: opacity 0.3s;
+  color: var(--bg); /* 文字はサイトの背景色 */
   pointer-events: none;
+}
+
+/* 文字の後ろに、サイトの青を敷く（どんな画像の上でも読めるように）。
+   長い作品名が2行になったときは、2行まとめて1つの青い四角になる。
+   ホバーで、青い四角（と文字）が左 → 右に伸びて出る（ナビのホバーと同じ動き）。
+   ふだんは右側を 100% 切り取って見えなくしておく。round 3px で、伸びている途中も角を丸く */
+.archive-item__label {
+  padding: 0.05em 0.45em; /* 上下・左右の余白（上下 元：0.15em） */
+  border-radius: 3px; /* ほんの少しだけ角を丸く */
+  background: var(--blue);
+  clip-path: inset(0 100% 0 0 round 3px);
+  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.25, 1); /* マウスを外すと右 → 左へ縮む */
 }
 
 .archive-item img,
@@ -811,9 +821,9 @@ body {
     transition: width var(--draw), height var(--draw), opacity 0s;
   }
 
-  .archive-item:hover .archive-item__title {
-    opacity: 1;
-    transition: opacity 0.4s ease 0.25s; /* 枠が伸びてから文字 */
+  .archive-item:hover .archive-item__label {
+    clip-path: inset(0 0 0 0 round 3px);
+    transition-delay: 0.25s; /* 枠が伸びはじめてから、青い四角 */
   }
 }
 
@@ -906,9 +916,9 @@ body {
   transition: width var(--draw), height var(--draw), opacity 0s;
 }
 
-.archive-item__inner:focus-visible .archive-item__title {
-  opacity: 1;
-  transition: opacity 0.4s ease 0.25s;
+.archive-item__inner:focus-visible .archive-item__label {
+  clip-path: inset(0 0 0 0 round 3px);
+  transition-delay: 0.25s;
 }
 
 /* ---------- 作品の詳細（js/archive.js が作る <dialog>）----------
@@ -1214,8 +1224,7 @@ html.is-modal-open {
 }
 
 /* hidden の要素は確実に隠す（display を指定している要素にも効くように） */
-.archive-modal [hidden],
-.archive-zoom [hidden] {
+.archive-modal [hidden] {
   display: none;
 }
 
@@ -1280,62 +1289,8 @@ html.is-modal-open {
   color: var(--gray-text);
 }
 
-/* ---------- Process の画像を1枚だけ大きく表示（詳細の上に重ねる <dialog>）---------- */
-.archive-zoom {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: var(--ink);
-  background: var(--bg);
-  cursor: zoom-out;
-}
-
-.archive-zoom[open] {
-  display: grid;
-  place-items: center;
-  animation: archive-modal-in 0.2s ease;
-}
-
-.archive-zoom::backdrop {
-  background: transparent;
-}
-
-.archive-zoom__close {
-  position: absolute;
-  top: 8px;
-  right: max(8px, calc(24 * var(--u)));
-}
-
-.archive-zoom__figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  padding: 60px 20px 20px;
-}
-
-.archive-zoom__img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: calc(100vw - 40px);
-  max-height: calc(100svh - 140px);
-}
-
-.archive-zoom__caption {
-  font-size: max(12px, calc(14 * var(--u)));
-  line-height: 1.7;
-  text-align: center;
-}
-
 .archive-modal button:focus-visible,
-.archive-modal a:focus-visible,
-.archive-zoom button:focus-visible {
+.archive-modal a:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
@@ -1344,6 +1299,213 @@ html.is-modal-open {
   margin: 0;
   font-size: 14px;
   color: var(--gray-text);
+}
+
+/* ---------- ライトボックス（js/lightbox.js）：画像を大きく表示 ----------
+   Figma「Lightbox（参考）」：背景はサイトの背景色、画像は縦横比そのまま最大 1240×760（Figma は 1100×680）、
+   右上に × （丸 40px）、左右の中央に ‹ › （丸 48px）。スマホは横幅いっぱい・矢印なし（スワイプ） */
+html.is-lightbox-open {
+  overflow: hidden; /* 開いている間、後ろのページをスクロールさせない */
+}
+
+/* data-gallery の中の画像：クリックできる印 */
+.is-zoomable {
+  cursor: zoom-in;
+}
+
+.is-zoomable:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.lightbox {
+  /* 画像を置ける大きさ：横は左右の矢印ボタン（32 + 48）とすき間 24 を除いた幅、
+     縦は上下に 72 ずつ（上の × ボタンの分）を除いた高さ。最大 1240×760 まで */
+  --box-w: min(1240px, 100vw - 2 * (32px + 48px + 24px));
+  --box-h: min(760px, 100dvh - 144px);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden; /* ズームした画像が画面からはみ出しても、スクロールバーを出さない */
+  color: var(--ink);
+  background: var(--bg);
+  opacity: 0;
+  touch-action: none; /* スマホ：ピンチ・ダブルタップで画面ごと拡大しない（画像のズームは js で行う） */
+  transition: opacity 0.25s ease; /* 開く・閉じるフェード（js/lightbox.js の FADE_MS と同じ） */
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox.is-visible {
+  opacity: 1;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox [hidden] {
+  display: none !important;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  transition: opacity 0.25s ease; /* 画像の切り替えのフェード */
+}
+
+.lightbox__figure.is-hidden {
+  opacity: 0;
+  transition-duration: 0.12s; /* 今の画像は少し速く消す */
+}
+
+/* 縦横比（--ratio：js が入れる）のまま、置ける大きさの中で最大に */
+.lightbox__img {
+  display: block;
+  width: min(var(--box-w), calc(var(--box-h) * var(--ratio, 1.5)));
+  height: auto;
+  max-height: var(--box-h);
+  aspect-ratio: var(--ratio, auto);
+  object-fit: contain;
+  cursor: zoom-in; /* クリックでズーム */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.25s ease; /* ズームのアニメーション（js が transform を入れる） */
+}
+
+/* ズーム中：ドラッグで動かせる手のカーソル */
+.lightbox.is-zoomed .lightbox__img {
+  cursor: grab;
+}
+
+.lightbox.is-grabbing .lightbox__img {
+  cursor: grabbing;
+}
+
+/* ドラッグ・ピンチ・ホイールの最中は、指やマウスにそのままついてくる（アニメーションなし） */
+.lightbox__img.is-moving {
+  transition: none;
+}
+
+/* 枚数（2 / 5）：左上。× ボタンと同じ高さ */
+.lightbox__count {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 14px;
+  line-height: 40px;
+  letter-spacing: 0.08em;
+}
+
+/* 閉じる × ・前へ ‹ ・次へ ›：グレーの丸に黒のアイコン。内側に細い線の輪（Figma：内側 3px の所に 1px の線）
+   マウスを乗せると、丸が青に、アイコンが背景色になる */
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink); /* アイコンの色 */
+  background: var(--light);
+  box-shadow: inset 0 0 0 3px var(--light), inset 0 0 0 4px var(--ink);
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+/* アイコン：SVG の形で切り抜いて、color の色で塗る（色を CSS で変えられるように） */
+.lightbox__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* 閉じる ×：丸 40px（右上 24px） */
+.lightbox__close {
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  --icon: url("../assets/figma/lightbox-close.svg");
+}
+
+.lightbox__close .lightbox__icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 前へ ‹ ・次へ ›：丸 48px（左右の真ん中） */
+.lightbox__nav {
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  translate: 0 -50%;
+}
+
+.lightbox__nav--prev {
+  left: 32px;
+  --icon: url("../assets/figma/lightbox-prev.svg");
+}
+
+.lightbox__nav--next {
+  right: 32px;
+  --icon: url("../assets/figma/lightbox-next.svg");
+}
+
+@media (hover: hover) {
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    color: var(--bg);
+    background: var(--blue);
+    box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 4px var(--blue);
+  }
+}
+
+.lightbox button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* スマホ：画像は横幅いっぱい、矢印は出さない（左右スワイプで移動） */
+@media (max-width: 767px) {
+  .lightbox {
+    --box-w: 100vw;
+    --box-h: calc(100dvh - 120px);
+  }
+
+  .lightbox__nav {
+    display: none;
+  }
+
+  .lightbox__close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .lightbox__count {
+    top: 12px;
+    left: 16px;
+    font-size: 13px;
+    line-height: 36px;
+  }
 }
 
 /* ---------- About ---------- */
@@ -1646,8 +1808,8 @@ html.is-modal-open {
   .archive-item__frame::after,
   .archive-item:hover .archive-item__frame::before,
   .archive-item:hover .archive-item__frame::after,
-  .archive-item__title,
-  .archive-item:hover .archive-item__title {
+  .archive-item__label,
+  .archive-item:hover .archive-item__label {
     transition: none;
   }
 
@@ -1658,14 +1820,19 @@ html.is-modal-open {
 
   .archive-item__inner:focus-visible .archive-item__frame::before,
   .archive-item__inner:focus-visible .archive-item__frame::after,
-  .archive-item__inner:focus-visible .archive-item__title,
+  .archive-item__inner:focus-visible .archive-item__label,
   .archive-modal__img {
     transition: none;
   }
 
-  .archive-modal[open],
-  .archive-zoom[open] {
+  .archive-modal[open] {
     animation: none;
+  }
+
+  .lightbox,
+  .lightbox__figure,
+  .lightbox__img {
+    transition: none;
   }
 
   .archive-process__open img {

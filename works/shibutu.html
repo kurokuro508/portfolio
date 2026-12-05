@@ -12,11 +12,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600&display=swap"
     />
     <!-- サイト共通の設定（色・文字・--u など） + 作品ページ用 -->
-    <link rel="stylesheet" href="../css/style.css?v=20261204-reveal2" />
-    <link rel="stylesheet" href="../css/work.css?v=20261204-10" />
+    <link rel="stylesheet" href="../css/style.css?v=20261205-zoom" />
+    <link rel="stylesheet" href="../css/work.css?v=20261205-shibutu" />
     <!-- スクロールで表示するアニメーション（data-reveal をつけた要素）。表示前に準備するので <head> で読む -->
     <script src="../js/reveal.js?v=20261204-replay"></script>
     <script src="../js/work.js?v=20261204-1" defer></script>
+    <!-- 画像の拡大表示（ライトボックス）：data-gallery="名前" をつけた要素の中の画像が対象 -->
+    <script src="../js/lightbox.js?v=20261205-zoom2" defer></script>
   </head>
   <body class="work-page">
     <!-- ヘッダー：トップページの SELECTED WORKS / ARCHIVE / ABOUT へ戻る -->
@@ -44,7 +46,7 @@
 
       <!-- ===== 完成写真 ===== -->
       <section class="work-photos" aria-label="完成した作品の写真">
-        <div class="work-gallery work-gallery--a" data-reveal>
+        <div class="work-gallery work-gallery--a" data-gallery="shibutu-photos" data-reveal>
           <figure class="work-gallery__item work-gallery__item--tall" style="--w: 473; --h: 702; --pos: 50% 50%">
             <img src="../assets/works/shibutu/display-front.jpg" width="2762" height="4096" alt="壁に設置された展示の正面と、下に貼られた説明の紙" loading="lazy" decoding="async" />
           </figure>
@@ -56,7 +58,7 @@
           </figure>
         </div>
 
-        <div class="work-gallery work-gallery--b" data-reveal>
+        <div class="work-gallery work-gallery--b" data-gallery="shibutu-photos" data-reveal>
           <figure class="work-gallery__item" style="--w: 649; --h: 372; --pos: 50% 0%">
             <img src="../assets/works/shibutu/display-side.jpg" width="2048" height="1365" alt="壁の展示を斜めから見たところ" loading="lazy" decoding="async" />
           </figure>
@@ -109,7 +111,7 @@
           <p class="process-step__lead" data-reveal>決まったブランディングを発表、フィードバックを貰った。この時点で化粧品のプロダクトを迷っていたので相談。</p>
           <!-- 中間発表のスライド5枚（横に並べる） -->
           <figure class="process-figure process-figure--slides" data-reveal>
-            <div class="process-slides">
+            <div class="process-slides" data-gallery="shibutu-slides">
               <img src="../assets/works/shibutu/slide-02-cover.jpg" width="1200" height="675" alt="スライド：表紙「ただ、そこにある。SHIBUTU」" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/slide-03-desk.jpg" width="1200" height="675" alt="スライド：机の上の写真を並べたページ" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/slide-04-concept.jpg" width="1200" height="675" alt="スライド：コンセプト「評価を人に預けない」" loading="lazy" decoding="async" />
@@ -139,10 +141,18 @@
 
             <!-- 2行目：画像（左）+ 製作方法（右） -->
             <div class="process-detail__row process-detail__row--making" data-reveal>
-              <!-- Blender の画面と、ショーウィンドウの図面（高さをそろえて2枚並べる） -->
-              <div class="process-photos process-photos--pair">
-                <img src="../assets/works/shibutu/blender-mug.jpg" width="900" height="496" alt="Blender でマグカップをモデリングしている画面" loading="lazy" decoding="async" />
-                <img src="../assets/works/shibutu/showcase-plan.jpg" width="900" height="474" alt="ショーウィンドウの正面図と上面図" loading="lazy" decoding="async" />
+              <!-- 左の画像：2段（各段は高さをそろえて2枚並べる） -->
+              <div class="process-making-photos" data-gallery="shibutu-making">
+                <!-- 上の段：Blender の画面と、ショーウィンドウの図面 -->
+                <div class="process-photos process-photos--pair">
+                  <img src="../assets/works/shibutu/blender-mug.jpg" width="900" height="496" alt="Blender でマグカップをモデリングしている画面" loading="lazy" decoding="async" />
+                  <img src="../assets/works/shibutu/showcase-plan.png" width="1200" height="632" alt="ショーウィンドウの正面図と上面図" loading="lazy" decoding="async" />
+                </div>
+                <!-- 下の段：パッケージの設計図と、Blender で作ったショーウィンドウ -->
+                <div class="process-photos process-photos--pair-b">
+                  <img src="../assets/works/shibutu/package-sketch.png" width="616" height="586" alt="化粧品パッケージの設計図（パレットの仕切り）" loading="lazy" decoding="async" />
+                  <img src="../assets/works/shibutu/blender-showcase.jpg" width="1200" height="548" alt="Blender で作ったショーウィンドウの中を、2つの角度から見た画面" loading="lazy" decoding="async" />
+                </div>
               </div>
               <div class="process-detail__text">
                 <p>
@@ -151,11 +161,12 @@
                 </p>
                 <p>AIを活用しながら、全てBlenderにてモデリング。</p>
                 <p>光造形式3DプリンターはTAMALABOのサービスを使用した。</p>
+                <p>手描きラフ、Illustratorでの設計図、モデリング、印刷を繰り返し、納得の行く形へ近づけていった。</p>
               </div>
             </div>
 
             <!-- 3行目：製作の様子（高さをそろえて4枚並べる） -->
-            <div class="process-photos process-photos--four" data-reveal>
+            <div class="process-photos process-photos--four" data-gallery="shibutu-modeling" data-reveal>
               <img src="../assets/works/shibutu/blender-case.jpg" width="900" height="827" alt="Blender でモデリングした化粧品のケース" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/printing.jpg" width="900" height="530" alt="3Dプリンターでマグカップを印刷しているところ" loading="lazy" decoding="async" />
               <img src="../assets/works/shibutu/showcase-box.jpg" width="900" height="675" alt="白いショーウィンドウの箱に本とマグカップを置いたところ" loading="lazy" decoding="async" />
@@ -169,12 +180,11 @@
           <h3 class="process-step__date">10月27日　展示、最終講評</h3>
           <p class="process-step__lead" data-reveal>ひたすらモデリング、印刷、配置を繰り返し、展示及び最終講評へ。</p>
           <figure class="process-figure" data-reveal>
-            <div class="process-figure__frame">
-              <div class="work-media" style="--w: 1214; --h: 340"></div>
-              <!-- 展示に添えた A4 のキャプション（灰色の四角の上に重ねる） -->
+            <!-- 左：展示に添えた A4 のキャプション ／ 右：灰色の四角（画像を入れる場所） -->
+            <div class="process-figure__frame" data-gallery="shibutu-caption">
               <img class="process-figure__note" src="../assets/works/shibutu/caption-a4.jpg" width="800" height="1131" alt="展示に添えた A4 のキャプション（SHIBUTU の説明文）" loading="lazy" decoding="async" />
+              <div class="work-media" style="--w: 956; --h: 340"></div>
             </div>
-            <figcaption>ゲスト講師黒谷優美氏、担当教授三沢紫乃氏</figcaption>
           </figure>
         </div>
       </section>

@@ -12,11 +12,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap"
     />
     <!-- サイト共通の設定（色・文字・--u など） + 作品ページ用 -->
-    <link rel="stylesheet" href="../css/style.css?v=20261204-reveal2" />
-    <link rel="stylesheet" href="../css/work.css?v=20261204-10" />
+    <link rel="stylesheet" href="../css/style.css?v=20261205-zoom" />
+    <link rel="stylesheet" href="../css/work.css?v=20261205-shibutu" />
     <!-- スクロールで表示するアニメーション（data-reveal をつけた要素）。表示前に準備するので <head> で読む -->
     <script src="../js/reveal.js?v=20261204-replay"></script>
     <script src="../js/work.js?v=20261204-1" defer></script>
+    <!-- 画像の拡大表示（ライトボックス）：data-gallery="名前" をつけた要素の中の画像が対象 -->
+    <script src="../js/lightbox.js?v=20261205-zoom2" defer></script>
   </head>
   <body class="work-page">
     <!-- ヘッダー：トップページの SELECTED WORKS / ARCHIVE / ABOUT へ戻る -->
@@ -71,7 +73,7 @@
           <span class="pw-logo__kana" aria-hidden="true">パレットワールド</span>
         </div>
 
-        <div class="pw-intro__poster">
+        <div class="pw-intro__poster" data-gallery="pw-poster">
           <img src="../assets/works/palette-world/poster.jpg" width="1236" height="1750" alt="青空に浮かぶ絵の具のパレットと、飛び散るカラフルな絵の具を描いたポスター" loading="lazy" decoding="async" />
         </div>
       </section>
@@ -106,7 +108,7 @@
             ARアプリを使用した、大学構内探索イベント<br />
             <strong>「キャンパスの人と場所を繋ぐ」、パレットワールド</strong>
           </p>
-          <figure class="pw-fig pw-use">
+          <figure class="pw-fig pw-use" data-gallery="pw-use">
             <!-- 横長の写真から、スマホの画面の部分だけを切り抜いて見せる -->
             <span class="pw-abs pw-crop" style="--x: 1046; --y: 1837; --w: 150; --h: 283">
               <img src="../assets/works/palette-world/app-in-use.jpg" width="1600" height="900" alt="アプリを使っている参加者のスマートフォンの画面" loading="lazy" decoding="async" />
@@ -125,7 +127,7 @@
           </div>
 
           <!-- ストーリー説明用イラスト（2×2） -->
-          <figure class="pw-abs pw-story" data-reveal style="--x: 972; --y: 2215; --w: 385">
+          <figure class="pw-abs pw-story" data-gallery="pw-story" data-reveal style="--x: 972; --y: 2215; --w: 385">
             <div class="pw-story__grid">
               <img src="../assets/works/palette-world/story-1-sky.jpg" width="800" height="600" alt="ストーリーのイラスト：鮮やかな色の空に浮かぶ世界" loading="lazy" decoding="async" />
               <img src="../assets/works/palette-world/story-2-rain.jpg" width="800" height="600" alt="ストーリーのイラスト：大雨が降る世界" loading="lazy" decoding="async" />
@@ -141,7 +143,7 @@
           </figure>
 
           <!-- キャラクター（カラリエ）のデザイン -->
-          <figure class="pw-fig pw-chara" data-reveal>
+          <figure class="pw-fig pw-chara" data-gallery="pw-chara" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 880; --y: 2622; --w: 197; --h: 139" src="../assets/works/palette-world/chara-sheet.jpg" width="900" height="636" alt="カラリエの三面図" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 1089; --y: 2620; --w: 95; --h: 95" src="../assets/works/palette-world/colorie-red.png" width="300" height="300" alt="赤のカラリエの3Dモデル" loading="lazy" decoding="async" />
@@ -153,7 +155,7 @@
           <p class="pw-abs pw-credit" data-reveal style="--x: 880; --y: 2784; --w: 400">キャラクタ立ち絵：神本賢</p>
 
           <!-- アプリの UI デザイン -->
-          <figure class="pw-fig pw-ui" data-reveal>
+          <figure class="pw-fig pw-ui" data-gallery="pw-ui" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 121; --y: 2532; --w: 102; --h: 221" src="../assets/works/palette-world/ui-design-1.jpg" width="600" height="1301" alt="アプリの画面デザイン1" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 231; --y: 2531; --w: 102; --h: 221" src="../assets/works/palette-world/ui-design-2.jpg" width="600" height="1301" alt="アプリの画面デザイン2" loading="lazy" decoding="async" />
@@ -174,7 +176,7 @@
           </div>
 
           <!-- スマホ画面のスクリーンショット4枚 -->
-          <figure class="pw-fig pw-screens" data-reveal>
+          <figure class="pw-fig pw-screens" data-gallery="pw-screens" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 921; --y: 2961; --w: 102; --h: 221" src="../assets/works/palette-world/app-screen-1.jpg" width="500" height="1084" alt="アプリの画面のスクリーンショット1" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 1030; --y: 2962; --w: 101; --h: 221" src="../assets/works/palette-world/app-screen-2.jpg" width="500" height="1084" alt="アプリの画面のスクリーンショット2" loading="lazy" decoding="async" />
@@ -185,7 +187,7 @@
           </figure>
 
           <!-- ワークショップの様子（2×2） -->
-          <figure class="pw-fig pw-photos" data-reveal>
+          <figure class="pw-fig pw-photos" data-gallery="pw-ws-photos" data-reveal>
             <div class="pw-grid2">
               <img class="pw-abs" style="--x: 130; --y: 3173; --w: 226; --h: 128" src="../assets/works/palette-world/main.jpg" width="2560" height="1440" alt="アプリのクイズ画面を表示したスマートフォンを手に持っているところ" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 365; --y: 3173; --w: 225; --h: 127" src="../assets/works/palette-world/ws-photo-2.jpg" width="900" height="506" alt="ワークショップの様子2" loading="lazy" decoding="async" />
@@ -201,7 +203,7 @@
           </div>
 
           <!-- アプリ内で撮影した写真4枚 -->
-          <figure class="pw-fig pw-ar" data-reveal>
+          <figure class="pw-fig pw-ar" data-gallery="pw-ar" data-reveal>
             <div class="pw-row">
               <img class="pw-abs" style="--x: 724; --y: 3228; --w: 119; --h: 258" src="../assets/works/palette-world/ar-photo-stairs.jpg" width="600" height="1300" alt="アプリで撮影した写真：階段とカラリエ" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 856; --y: 3230; --w: 119; --h: 258" src="../assets/works/palette-world/ar-photo-yellow.jpg" width="600" height="1300" alt="アプリで撮影した写真：黄色に色づいた景色" loading="lazy" decoding="async" />
@@ -221,7 +223,7 @@
           <h2 id="pw-ws2-title" class="pw-abs pw-heading" style="--x: 135; --y: 3715; --w: 400">ワークショップ</h2>
 
           <!-- 予測したコミュニケーションを書き出したもの（3枚を重ねて置く） -->
-          <figure class="pw-fig pw-comm" data-reveal>
+          <figure class="pw-fig pw-comm" data-gallery="pw-comm" data-reveal>
             <div class="pw-group pw-comm__images">
               <img class="pw-abs" style="--x: 121; --y: 3790; --w: 387; --h: 284" src="../assets/works/palette-world/communication-1.jpg" width="1100" height="807" alt="ワークショップ内で起こるコミュニケーションの予測1" loading="lazy" decoding="async" />
               <img class="pw-abs" style="--x: 491; --y: 3802; --w: 342; --h: 245" src="../assets/works/palette-world/communication-2.jpg" width="1000" height="713" alt="ワークショップ内で起こるコミュニケーションの予測2" loading="lazy" decoding="async" />
@@ -235,12 +237,12 @@
             このワークショップが終わったそのあとの展望まで作成
           </p>
 
-          <figure class="pw-fig pw-journey" data-reveal>
+          <figure class="pw-fig pw-journey" data-gallery="pw-journey" data-reveal>
             <figcaption class="pw-abs pw-cap" style="--x: 886; --y: 3709; --w: 300">経験のジャーニーマップ</figcaption>
             <img class="pw-abs" style="--x: 886; --y: 3737; --w: 449; --h: 252" src="../assets/works/palette-world/journey-map.jpg" width="1400" height="787" alt="参加者の経験の流れをまとめたジャーニーマップ" loading="lazy" decoding="async" />
           </figure>
 
-          <figure class="pw-fig pw-ws-poster" data-reveal>
+          <figure class="pw-fig pw-ws-poster" data-gallery="pw-ws-poster" data-reveal>
             <figcaption class="pw-abs pw-cap" style="--x: 1111; --y: 4008; --w: 300">ワークショップの宣伝ポスター</figcaption>
             <img class="pw-abs" style="--x: 1148; --y: 4064; --w: 209; --h: 294" src="../assets/works/palette-world/ws-poster.jpg" width="800" height="1123" alt="ワークショップの宣伝ポスター" loading="lazy" decoding="async" />
           </figure>

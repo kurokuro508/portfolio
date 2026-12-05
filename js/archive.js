@@ -10,6 +10,7 @@
       （サムネの要素は作り直さずに列を移すだけなので、画面の中にある表示済みのサムネは消えない・もう一度動かない）
    5. 作品をクリックすると詳細（モーダル）が開く
       メイン画像（コレクションはスライド）→ ほかの画像（"images"）→ 作品名・分野・年・説明 → Process の画像
+      Process の画像をクリックすると、js/lightbox.js のライトボックスで大きく表示（作品ごとに1つの群）
    列の数は CSS の --cols（4 / 3 / 2）を読む
    ========================================================= */
 (() => {
@@ -123,7 +124,11 @@
       const title = document.createElement("span");
       title.className = "archive-item__title";
       title.setAttribute("aria-hidden", "true"); // 作品名はボタンの aria-label で読み上げる
-      title.textContent = d.title;
+      // 文字だけを囲む（文字の後ろに青の背景を敷くため）
+      const label = document.createElement("span");
+      label.className = "archive-item__label";
+      label.textContent = d.title;
+      title.append(label);
       box.append(title);
     }
 
@@ -453,6 +458,17 @@
     const data = (Array.isArray(list) ? list : []).filter((p) => p && p.src);
     modal.process.hidden = !data.length; // "process" が無い作品は見出しごと出さない
 
+    // 拡大表示（js/lightbox.js）：この作品の Process の画像をまとめて1つの群にする。
+    // assets/archive/full/ に同じ名前の画像（または "full" に書いたファイル）があれば、拡大ではそちらを使う
+    const zoomItems = data.map((p, i) => ({
+      src: p.src,
+      full: fullPath(p.src, p.full),
+      caption: p.caption || "",
+      alt: p.caption || `${current.d.title || ""} 過程の画像 ${i + 1}`.trim(),
+      width: p.width,
+      height: p.height,
+    }));
+
     processItems = data.map((p, i) => {
       const fig = document.createElement("figure");
       fig.className = "archive-process__item";
@@ -480,7 +496,7 @@
         });
       }
       btn.append(img);
-      btn.addEventListener("click", () => openZoom(p, btn));
+      btn.addEventListener("click", () => window.Lightbox?.open(zoomItems, i, btn));
       fig.append(btn);
 
       if (p.caption) {
@@ -538,49 +554,6 @@
   }
 
   isSmall.addEventListener("change", () => layoutProcess(true));
-
-  /* ---------- Process の画像を1枚だけ大きく表示（もう1つの <dialog> を上に重ねる）----------
-     Esc・× ボタン・画像のまわりのクリックで閉じて、詳細に戻る */
-  let zoom = null;
-
-  function buildZoom() {
-    const dlg = document.createElement("dialog");
-    dlg.className = "archive-zoom";
-    dlg.setAttribute("aria-label", "画像の拡大表示");
-    dlg.innerHTML = `
-      <button class="archive-modal__close archive-zoom__close" type="button" aria-label="閉じる"></button>
-      <figure class="archive-zoom__figure">
-        <img class="archive-zoom__img" alt="" />
-        <figcaption class="archive-zoom__caption"></figcaption>
-      </figure>`;
-    document.body.append(dlg);
-    const z = {
-      dlg,
-      img: dlg.querySelector(".archive-zoom__img"),
-      caption: dlg.querySelector(".archive-zoom__caption"),
-      opener: null,
-    };
-    dlg.addEventListener("click", () => dlg.close()); // どこをクリックしても閉じる
-    dlg.addEventListener("close", () => z.opener?.focus());
-    return z;
-  }
-
-  function openZoom(p, opener) {
-    zoom ??= buildZoom();
-    zoom.opener = opener;
-    if (p.width > 0 && p.height > 0) {
-      zoom.img.width = p.width;
-      zoom.img.height = p.height;
-    } else {
-      zoom.img.removeAttribute("width");
-      zoom.img.removeAttribute("height");
-    }
-    zoom.img.src = p.src;
-    zoom.img.alt = p.caption || "";
-    zoom.caption.textContent = p.caption || "";
-    zoom.caption.hidden = !p.caption;
-    zoom.dlg.showModal();
-  }
 
   /* ---------- 動画サムネイル ---------- */
   // 「視差効果を減らす」の設定と、マウスが使える端末（PC）かどうか

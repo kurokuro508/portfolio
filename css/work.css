@@ -312,7 +312,8 @@ strong.is-accent {
   --lead-x: 118;
   --figure-x: 118;
   --figure-w: 1214;
-  margin-top: calc(151 * var(--u));
+  margin-top: calc(162 * var(--u)); /* 製作の様子の4枚の下から */
+  padding-bottom: calc(35 * var(--u)); /* 下の -REFLECTION まで 194（Figma）＝ これ + .work-reflection の 159 */
 }
 
 .process-step--final .process-step__lead {
@@ -371,25 +372,19 @@ strong.is-accent {
   margin-top: 0;
 }
 
-/* 灰色の四角の上に、A4 のキャプションを重ねる。
-   Figma（四角 1214×340 の中で 左 691・上 13・幅 231）を % にして、どの画面幅でも同じ位置に */
+/* 左に A4 のキャプション（240×340）、右に灰色の四角（956×340）。すき間 18。
+   列の幅（fr）は Figma の幅 → 2つの高さがそろう */
 .process-figure__frame {
-  position: relative;
+  display: grid;
+  grid-template-columns: 240fr 956fr;
+  gap: calc(18 * var(--u));
+  align-items: start;
 }
 
 .process-figure__note {
-  position: absolute;
-  top: calc(13 / 340 * 100%);
-  left: calc(691 / 1214 * 100%);
-  width: calc(231 / 1214 * 100%);
+  display: block;
+  width: 100%;
   height: auto;
-  box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
-}
-
-.process-step--final .process-figure figcaption {
-  padding-left: calc(37 * var(--u));
-  color: var(--ink);
-  text-align: left;
 }
 
 /* フィードバック〜製作：幅 1116（左 166） */
@@ -431,16 +426,20 @@ strong.is-accent {
   margin-top: calc(31 * var(--u));
 }
 
-/* 2行目：画像 564 + 文章 */
+/* 2行目：画像 564 + 文章（文章は1行目の下 48、画像はさらに 32 下から） */
 .process-detail__row--making {
   grid-template-columns: calc(564 * var(--u)) 1fr;
   column-gap: calc(63 * var(--u));
-  margin-top: calc(59 * var(--u));
+  margin-top: calc(48 * var(--u));
 }
 
 .process-detail__row--making .process-detail__text {
   max-width: calc(464 * var(--u));
-  padding-top: calc(21 * var(--u));
+}
+
+/* 2行目の左の画像（2段） */
+.process-making-photos {
+  padding-top: calc(32 * var(--u));
 }
 
 /* 何枚かの画像を、高さをそろえて横に並べる（縦横比はそのまま・切らない）。
@@ -457,18 +456,29 @@ strong.is-accent {
   background: var(--light);
 }
 
-/* 2行目の左：Blender の画面 269 + 図面 283（すき間 12） */
+/* 2行目の左・上の段：Blender の画面 269 + 図面 283（すき間 12） */
 .process-photos--pair {
   grid-template-columns: 269fr 283fr;
   gap: calc(12 * var(--u));
-  padding-top: calc(72 * var(--u));
+}
+
+/* 2行目の左・下の段：パッケージの設計図 179 + Blender のショーウィンドウ 373（すき間 12） */
+.process-photos--pair-b {
+  grid-template-columns: 179fr 373fr;
+  gap: calc(12 * var(--u));
+  margin-top: calc(12 * var(--u));
+}
+
+/* 図面は背景が透明なので、下の色を敷かない */
+.process-photos img[src$=".png"] {
+  background: none;
 }
 
 /* 3行目：224 + 349 + 275 + 221（すき間 16） */
 .process-photos--four {
   grid-template-columns: 224fr 349fr 275fr 221fr;
   gap: calc(16 * var(--u));
-  margin-top: calc(128 * var(--u));
+  margin-top: calc(16 * var(--u));
 }
 
 /* 空行 1行分あけて段落を分ける */
@@ -650,11 +660,6 @@ strong.is-accent {
     font-size: 11px;
   }
 
-  .process-step--final .process-figure figcaption {
-    margin-top: 6px;
-    padding-left: 0;
-  }
-
   .process-detail {
     margin-top: 32px;
   }
@@ -690,9 +695,18 @@ strong.is-accent {
     margin-top: 6px;
   }
 
-  .process-photos--pair {
-    gap: 8px;
+  .process-making-photos {
     padding-top: 0;
+  }
+
+  .process-photos--pair,
+  .process-photos--pair-b,
+  .process-figure__frame {
+    gap: 8px;
+  }
+
+  .process-photos--pair-b {
+    margin-top: 8px;
   }
 
   /* 製作の様子の4枚は2枚ずつ。各行の2枚の高さがそろうように、幅を縦横比で分ける
