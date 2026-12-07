@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kosugi&display=swap"
     />
-    <link rel="stylesheet" href="css/style.css?v=20261205-zoom" />
+    <link rel="stylesheet" href="css/style.css?v=20261207-font2" />
     <!-- スクロールで表示するアニメーション（data-reveal をつけた要素）。表示前に準備するので <head> で読む -->
     <script src="js/reveal.js?v=20261204-replay"></script>
   </head>
@@ -64,7 +64,7 @@
         </div>
 
         <div class="works-carousel">
-          <article class="work-slide" data-reveal data-index="0">
+          <article class="work-slide is-active" data-reveal data-index="0">
             <a class="work-slide__media" href="works/shibutu.html">
               <img src="assets/figma/shibutu.jpg" alt="SHIBUTU 化粧品パッケージの作品写真" />
               <span class="work-slide__frame" aria-hidden="true"></span>
@@ -73,7 +73,7 @@
             <p class="work-slide__caption">Branding/Package/Space　社会デザインII「化粧品のデザイン」</p>
           </article>
 
-          <article class="work-slide" data-reveal data-index="1">
+          <article class="work-slide is-next" data-reveal data-index="1">
             <a class="work-slide__media" href="works/palette-world.html">
               <img src="assets/figma/app.jpg" alt="Palette World アプリの作品画像" />
               <span class="work-slide__frame" aria-hidden="true"></span>
@@ -82,7 +82,7 @@
             <p class="work-slide__caption">Experience/App　エクスペリエンスデザイン</p>
           </article>
 
-          <article class="work-slide" data-reveal data-index="2">
+          <article class="work-slide is-prev" data-reveal data-index="2">
             <div class="work-slide__media work-slide__media--empty">
               <img src="assets/figma/card-left.svg" alt="" />
               <span class="work-slide__frame" aria-hidden="true"></span>
@@ -142,7 +142,7 @@
     <!-- ページ下の余白（文字は入れない） -->
     <footer class="footer"></footer>
 
-    <script src="js/main.js?v=20261204-reveal"></script>
+    <script src="js/main.js?v=20261205-firstfade"></script>
     <script src="js/hero-grainy.js?v=20261130-4"></script>
     <!-- 画像の拡大表示（ライトボックス）：data-gallery の画像と、ARCHIVE の Process の画像 -->
     <script src="js/lightbox.js?v=20261205-zoom2"></script>

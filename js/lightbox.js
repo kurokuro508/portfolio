@@ -3,7 +3,7 @@
    Figma「Lightbox（参考）」(113:89) を参考にした見た目
 
    使い方：画像をまとめている外側の要素に data-gallery="名前" をつける
-     <div class="process-photos" data-gallery="shibutu-modeling">
+     <div class="process-photos" data-gallery="shibutu-process">
        <img src="…" alt="説明" />   ← この中の画像が1つの「群」になる
        <img src="…" alt="説明" />      開いたら ‹ › や ← → で、群の中だけを順番に見られる
      </div>

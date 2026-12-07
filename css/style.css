@@ -3,6 +3,40 @@
    1440px のデザイン座標を --u（= 1px @1440幅）で縮尺
    ========================================================= */
 
+/* Aptos：パソコンに入っている Aptos を、太さごとに指定して使う
+   （指定しないと、見出し用の「Aptos Display」が選ばれてしまうことがあるため）
+   500 の太さは無いので Regular（400）になる */
+@font-face {
+  font-family: "Aptos";
+  src: local("Aptos Light"), local("Aptos-Light");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Aptos";
+  src: local("Aptos"), local("Aptos");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Aptos";
+  src: local("Aptos SemiBold"), local("Aptos-SemiBold");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Aptos";
+  src: local("Aptos Bold"), local("Aptos-Bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Aptos";
+  src: local("Aptos ExtraBold"), local("Aptos-ExtraBold");
+  font-weight: 800;
+}
+@font-face {
+  font-family: "Aptos";
+  src: local("Aptos Black"), local("Aptos-Black");
+  font-weight: 900;
+}
+
 :root {
   --blue: #1f5ceb;
   --ink: #03091f;
@@ -16,8 +50,10 @@
   /* 固定ヘッダーの高さ（スマホで潰れないよう最低 28px） */
   --header-h: max(calc(56 * var(--u)), 28px);
 
-  --font-en: "Inter", "Noto Sans JP", sans-serif;
-  --font-ja: "Noto Sans JP", "Inter", sans-serif;
+  /* フォント：英数字は Aptos、日本語は Kosugi（Aptos に日本語の文字は無いので、日本語は自動で Kosugi になる）
+     Aptos は Web で配れないフォントなので、入っているパソコンだけで表示される。無いときの英数字は Inter */
+  --font-en: "Aptos", "Inter", "Kosugi", sans-serif;
+  --font-ja: "Aptos", "Inter", "Kosugi", sans-serif;
 }
 
 *,
@@ -458,6 +494,7 @@ body {
   /* スライドのイージング：止まる直前を少しゆっくりに（元：cubic-bezier(0.65, 0, 0.35, 1)）
      写真の位置・大きさ・高さ・キャプションで同じ値を使う */
   --slide-ease: cubic-bezier(0.65, 0, 0.25, 1);
+  --slide-duration: 0.7s; /* スライドの時間。js/main.js の SLIDE_MS も同じにする */
   --x: 1160;
   --y: 20;
   --w: 770;
@@ -467,8 +504,8 @@ body {
   left: calc(50% + (var(--x) - 720) * var(--wu));
   top: calc(var(--y) * var(--wu));
   width: calc(var(--w) * var(--wu));
-  transition: left 0.7s var(--slide-ease), top 0.7s var(--slide-ease),
-    width 0.7s var(--slide-ease);
+  transition: left var(--slide-duration) var(--slide-ease), top var(--slide-duration) var(--slide-ease),
+    width var(--slide-duration) var(--slide-ease);
 }
 
 .work-slide.is-prev {
@@ -519,7 +556,7 @@ body {
   height: calc(var(--h) * var(--wu));
   overflow: hidden;
   background: var(--placeholder);
-  transition: height 0.7s var(--slide-ease);
+  transition: height var(--slide-duration) var(--slide-ease);
 }
 
 .work-slide__media img {
@@ -636,7 +673,7 @@ body {
   color: #000;
   white-space: nowrap;
   width: fit-content; /* ホバー範囲を文字の幅だけに */
-  transition: color 0.3s, margin 0.7s var(--slide-ease);
+  transition: color 0.3s, margin var(--slide-duration) var(--slide-ease);
 }
 
 /* 最初は黒。写真 or 文字にマウスが乗ったら青（中央の作品） */

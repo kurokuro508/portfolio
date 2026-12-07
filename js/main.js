@@ -7,7 +7,7 @@ let active = 0;
 // 中央=0, 右=1, 左=-1（3枚ループ）
 const offsetOf = (index) => ((index - active + count + 1) % count) - 1;
 
-const SLIDE_MS = 700; // CSS の .work-slide の transition（0.7s）と同じ
+const SLIDE_MS = 700; // CSS の .work-slide の --slide-duration（0.7s）と同じ
 
 function setPosition(slide, offset) {
   slide.classList.toggle("is-prev", offset === -1);
@@ -91,7 +91,11 @@ carousel?.addEventListener("touchend", (e) => {
   touchX = null;
 });
 
+// 最初の表示：横にすべらせず、その場に置く（写真はスクロールのフェードインアップで出る）
+slides.forEach((slide) => slide.classList.add("is-jump"));
 render(0);
+void carousel?.offsetWidth; // 位置を確定させてから、動きを戻す
+slides.forEach((slide) => slide.classList.remove("is-jump"));
 
 // ---------- セクション見出し: 表示中は青い帯を出し続ける（hero以外） ----------
 const labelObserver = new IntersectionObserver(
